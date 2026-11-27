@@ -35,9 +35,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const filtered = donors.filter((donor) => {
 
-	    if (!donor.is_active) {
-		return false;
-	    }
+            if (!donor.is_active) {
+                return false;
+            }
 
             const matchesSearch =
                 !search ||
@@ -89,7 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function createDonorCard(donor) {
-    return `
+        return `
         <article class="donor-card">
             <h3>${escapeHtml(donor.name)}</h3>
 
@@ -202,12 +202,12 @@ document.addEventListener("DOMContentLoaded", () => {
             receiver_school_id: receiverSchoolId,
             message: message.trim()
         })
-        .then(() => {
-            alert("Message sent successfully.");
-        })
-        .catch((error) => {
-            alert(`Could not send message: ${error.message}`);
-        });
+            .then(() => {
+                alert("Message sent successfully.");
+            })
+            .catch((error) => {
+                alert(`Could not send message: ${error.message}`);
+            });
     });
 
     loadDonors();

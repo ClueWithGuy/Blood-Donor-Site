@@ -142,7 +142,7 @@ function previousMember() {
 
 swipeArea.addEventListener(
     "touchstart",
-    function(event) {
+    function (event) {
 
         if (event.touches.length !== 1) {
 
@@ -170,7 +170,7 @@ swipeArea.addEventListener(
 
 swipeArea.addEventListener(
     "touchmove",
-    function(event) {
+    function (event) {
 
         if (!isDragging) {
 
@@ -196,7 +196,7 @@ swipeArea.addEventListener(
 
 swipeArea.addEventListener(
     "touchend",
-    function() {
+    function () {
 
         if (!isDragging) {
 
@@ -216,7 +216,7 @@ swipeArea.addEventListener(
 
 swipeArea.addEventListener(
     "mousedown",
-    function(event) {
+    function (event) {
 
         if (event.button !== 0) {
 
@@ -246,7 +246,7 @@ swipeArea.addEventListener(
 
 window.addEventListener(
     "mousemove",
-    function(event) {
+    function (event) {
 
         if (!isDragging) {
 
@@ -268,7 +268,7 @@ window.addEventListener(
 
 window.addEventListener(
     "mouseup",
-    function() {
+    function () {
 
         if (!isDragging) {
 
@@ -319,7 +319,7 @@ function moveActiveCard(difference) {
         "none";
 
     activeCard.style.transform =
-`
+        `
         translate(
             calc(
                 -50% +
@@ -449,7 +449,7 @@ function finishSwipe(difference) {
 
 document.addEventListener(
     "keydown",
-    function(event) {
+    function (event) {
 
         if (
             event.key ===

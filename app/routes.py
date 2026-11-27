@@ -2,7 +2,7 @@ from flask import Blueprint, jsonify, request, render_template
 from .database import db
 from .models import Donor, Donation, BloodRequest, Message
 from werkzeug.security import generate_password_hash, check_password_hash
-from datetime import date
+from datetime import date, datetime
 
 main = Blueprint("main", __name__)
 
@@ -87,6 +87,24 @@ def register():
         "message" : "Donor Registered Successfully",
         "school_id" : donor.school_id
     }), 201
+
+
+@main.route("/api/dev/delete-donor/<school_id>", methods=["DELETE"])
+def dev_delete_donor(school_id):
+    donor = Donor.query.filter_by(school_id=school_id).first()
+
+    if not donor:
+        return jsonify({
+            "error": "Donor not found"
+        }), 404
+
+    db.session.delete(donor)
+    db.session.commit()
+
+    return jsonify({
+        "message": "Test donor deleted successfully"
+    }), 200
+
 
 @main.route("/api/login", methods=["POST"])
 def login():
@@ -277,11 +295,27 @@ def create_donation(school_id):
 
     data = request.get_json() or {}
 
+    request_id = data.get("request_id")
+
+    blood_request = BloodRequest.query.get(request_id)
+
+    if not blood_request:
+        return jsonify({
+            "error": "Blood request not found"
+        }), 404
+
+    if blood_request.status != "open":
+        return jsonify({
+            "error": "This request has already been accepted"
+        }), 409
+
     donation = Donation(
         donor_school_id=school_id,
-        request_id=data.get("request_id"),
-        notes=data.get("notes")
+        request_id=request_id,
+        notes="You accepted a blood donation request"
     )
+
+    blood_request.status = "accepted"
 
     db.session.add(donation)
     db.session.commit()
@@ -294,6 +328,30 @@ def create_donation(school_id):
             "notes": donation.notes
         }
     }), 201
+
+
+@main.route(
+    "/api/donors/<school_id>/donations/<int:donation_id>",
+    methods=["DELETE"]
+)
+def delete_donation(school_id, donation_id):
+    donation = Donation.query.filter_by(
+        id=donation_id,
+        donor_school_id=school_id
+    ).first()
+
+    if not donation:
+        return jsonify({
+            "error": "Donation log not found"
+        }), 404
+
+    db.session.delete(donation)
+    db.session.commit()
+
+    return jsonify({
+        "message": "Donation log deleted successfully"
+    }), 200
+
 
 @main.route("/api/requests", methods=["GET"])
 def get_requests():
@@ -428,6 +486,11 @@ def create_message():
                 "error": f"{field} is required"
             }), 400
 
+    if data["sender_school_id"] == data["receiver_school_id"]:
+        return jsonify({
+            "error": "You cannot message yourself"
+        }), 400
+
     sender = Donor.query.filter_by(
         school_id=data["sender_school_id"]
     ).first()
@@ -480,6 +543,47 @@ def mark_message_read(message_id):
         "message": "Message marked as read",
         "id": message.id,
         "is_read": message.is_read
+    }), 200
+
+
+@main.route("/api/messages/conversation/<school_id>/<other_school_id>", methods=["DELETE"])
+def delete_conversation(school_id, other_school_id):
+    donor = Donor.query.filter_by(
+        school_id=school_id
+    ).first()
+
+    other_donor = Donor.query.filter_by(
+        school_id=other_school_id
+    ).first()
+
+    if not donor or not other_donor:
+        return jsonify({
+            "error": "Donor not found"
+        }), 404
+
+    messages = Message.query.filter(
+        (
+            (Message.sender_school_id == school_id) &
+            (Message.receiver_school_id == other_school_id)
+        ) |
+        (
+            (Message.sender_school_id == other_school_id) &
+            (Message.receiver_school_id == school_id)
+        )
+    ).all()
+
+    if not messages:
+        return jsonify({
+            "error": "Conversation not found"
+        }), 404
+
+    for message in messages:
+        db.session.delete(message)
+
+    db.session.commit()
+
+    return jsonify({
+        "message": "Conversation deleted successfully"
     }), 200
 
 

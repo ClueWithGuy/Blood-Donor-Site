@@ -1,328 +1,291 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Find Donors — Drop For Life</title>
-<meta name="description" content="Search the Drop For Life donor directory by blood group, distance and availability.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/enhance.css">
-<link rel="stylesheet" href="css/motion.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Donors — Drop For Life</title>
+  <meta name="description"
+    content="Search the Drop For Life donor directory by blood group, distance and availability.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/enhance.css">
+  <link rel="stylesheet" href="css/motion.css">
 </head>
+
 <body>
 
-<!-- ============ SPLASH SCREEN ============ -->
-<div id="splash-screen" class="splash-screen">
+  <!-- ============ SPLASH SCREEN ============ -->
+  <div id="splash-screen" class="splash-screen">
 
-  <!-- background cells (reuses .cell from the hero) -->
-  <div class="splash-bg" aria-hidden="true">
-    <span class="cell" style="--s:60px;  --x:10%; --y:20%; --dx:30px;  --dy:40px;  --r:90deg;  --t:8s;  --d:0s;  --o:.25"></span>
-    <span class="cell" style="--s:90px;  --x:80%; --y:15%; --dx:-40px; --dy:30px;  --r:-80deg; --t:10s; --d:-3s; --o:.22"></span>
-    <span class="cell" style="--s:44px;  --x:20%; --y:75%; --dx:40px;  --dy:-30px; --r:120deg; --t:9s;  --d:-2s; --o:.28"></span>
-    <span class="cell" style="--s:70px;  --x:75%; --y:70%; --dx:-30px; --dy:-40px; --r:70deg;  --t:11s; --d:-5s; --o:.22"></span>
-    <span class="cell" style="--s:36px;  --x:50%; --y:88%; --dx:20px;  --dy:-30px; --r:-100deg;--t:8s;  --d:-1s; --o:.28"></span>
-  </div>
+    <!-- background cells (reuses .cell from the hero) -->
+    <div class="splash-bg" aria-hidden="true">
+      <span class="cell"
+        style="--s:60px;  --x:10%; --y:20%; --dx:30px;  --dy:40px;  --r:90deg;  --t:8s;  --d:0s;  --o:.25"></span>
+      <span class="cell"
+        style="--s:90px;  --x:80%; --y:15%; --dx:-40px; --dy:30px;  --r:-80deg; --t:10s; --d:-3s; --o:.22"></span>
+      <span class="cell"
+        style="--s:44px;  --x:20%; --y:75%; --dx:40px;  --dy:-30px; --r:120deg; --t:9s;  --d:-2s; --o:.28"></span>
+      <span class="cell"
+        style="--s:70px;  --x:75%; --y:70%; --dx:-30px; --dy:-40px; --r:70deg;  --t:11s; --d:-5s; --o:.22"></span>
+      <span class="cell"
+        style="--s:36px;  --x:50%; --y:88%; --dx:20px;  --dy:-30px; --r:-100deg;--t:8s;  --d:-1s; --o:.28"></span>
+    </div>
 
-  <div class="splash-content">
+    <div class="splash-content">
 
-    <div class="splash-mark-wrap">
-      <svg class="splash-mark" viewBox="0 0 48 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <clipPath id="splashDropClip">
-            <path d="M24 2C24 2 4 24.5 4 37.5C4 48.2696 12.9543 55 24 55C35.0457 55 44 48.2696 44 37.5C44 24.5 24 2 24 2Z"/>
-          </clipPath>
-        </defs>
+      <div class="splash-mark-wrap">
+        <svg class="splash-mark" viewBox="0 0 48 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <clipPath id="splashDropClip">
+              <path
+                d="M24 2C24 2 4 24.5 4 37.5C4 48.2696 12.9543 55 24 55C35.0457 55 44 48.2696 44 37.5C44 24.5 24 2 24 2Z" />
+            </clipPath>
+          </defs>
 
-        <!-- blood filling the drop -->
-        <g clip-path="url(#splashDropClip)">
-          <g class="splash-level">
-            <path class="splash-wave" d="M-48 6 Q-36 0 -24 6 T0 6 T24 6 T48 6 T72 6 V70 H-48 Z"/>
+          <!-- blood filling the drop -->
+          <g clip-path="url(#splashDropClip)">
+            <g class="splash-level">
+              <path class="splash-wave" d="M-48 6 Q-36 0 -24 6 T0 6 T24 6 T48 6 T72 6 V70 H-48 Z" />
+            </g>
           </g>
-        </g>
 
-        <!-- drop outline + cross -->
-        <path d="M24 2C24 2 4 24.5 4 37.5C4 48.2696 12.9543 55 24 55C35.0457 55 44 48.2696 44 37.5C44 24.5 24 2 24 2Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M24 18V37" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-        <path d="M15 28H33" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-    </div>
-
-    <p class="splash-word">Drop For Life</p>
-
-
-    <div class="splash-bar"><span></span></div>
-  </div>
-</div>
-
-<!-- ============ ONBOARDING ============ -->
-<div id="onboarding" class="onboarding hidden">
-  <div class="onboarding-slides">
-    <div class="onboarding-slide is-active" data-slide="0">
-      <div class="onboarding-art onboarding-art--find" aria-hidden="true"></div>
-      <h2>Find a donor in minutes, not days</h2>
-      <p>Filter by blood group, distance, and availability to reach real people ready to give.</p>
-    </div>
-    <div class="onboarding-slide" data-slide="1">
-      <div class="onboarding-art onboarding-art--alert" aria-hidden="true"></div>
-      <h2>Send an emergency request instantly</h2>
-      <p>One tap alerts every compatible donor nearby — no waiting on hospital phone trees.</p>
-    </div>
-    <div class="onboarding-slide" data-slide="2">
-      <div class="onboarding-art onboarding-art--track" aria-hidden="true"></div>
-      <h2>Track every donation you make</h2>
-      <p>Badges, streaks, and a history you can point to — because giving blood deserves a record.</p>
-    </div>
-  </div>
-  <div class="onboarding-footer">
-    <div class="onboarding-dots">
-      <button class="dot is-active" data-goto="0" aria-label="Slide 1"></button>
-      <button class="dot" data-goto="1" aria-label="Slide 2"></button>
-      <button class="dot" data-goto="2" aria-label="Slide 3"></button>
-    </div>
-    <div class="onboarding-actions">
-      <button class="btn-text" id="onboarding-skip">Skip</button>
-      <button class="btn-primary btn-sm" id="onboarding-next">Next</button>
-    </div>
-  </div>
-</div>
-
-<!-- ============ APP SHELL ============ -->
-<div id="app" class="app hidden">
-
-  <!-- NAV -->
-  <header class="site-nav" id="site-nav">
-    <div class="nav-inner">
-      <a href="/" class="nav-brand">
-        <svg viewBox="0 0 48 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M24 2C24 2 4 24.5 4 37.5C4 48.2696 12.9543 55 24 55C35.0457 55 44 48.2696 44 37.5C44 24.5 24 2 24 2Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+          <!-- drop outline + cross -->
+          <path d="M24 2C24 2 4 24.5 4 37.5C4 48.2696 12.9543 55 24 55C35.0457 55 44 48.2696 44 37.5C44 24.5 24 2 24 2Z"
+            stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+          <path d="M24 18V37" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+          <path d="M15 28H33" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
         </svg>
-        <span>Drop For Life</span>
-      </a>
+      </div>
 
-      <nav class="nav-links" id="nav-links">
-        <a class="nav-link" href="/">Home</a>
-        <a class="nav-link" href="/dashboard">Dashboard</a>
-        <a class="nav-link is-active" href="/find_donor">Find Donors</a>
-        <a class="nav-link" href="/requests">Requests</a>
-      </nav>
+      <p class="splash-word">Drop For Life</p>
 
-      <div class="nav-actions">
 
-        <button class="profile-chip hidden" id="profile-chip" type="button" aria-label="Open profile">
-          <span class="avatar-dot" id="profile-initial">S</span>
+      <div class="splash-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- ============ ONBOARDING ============ -->
+  <div id="onboarding" class="onboarding hidden">
+    <div class="onboarding-slides">
+      <div class="onboarding-slide is-active" data-slide="0">
+        <div class="onboarding-art onboarding-art--find" aria-hidden="true"></div>
+        <h2>Find a donor in minutes, not days</h2>
+        <p>Filter by blood group, distance, and availability to reach real people ready to give.</p>
+      </div>
+      <div class="onboarding-slide" data-slide="1">
+        <div class="onboarding-art onboarding-art--alert" aria-hidden="true"></div>
+        <h2>Send an emergency request instantly</h2>
+        <p>One tap alerts every compatible donor nearby — no waiting on hospital phone trees.</p>
+      </div>
+      <div class="onboarding-slide" data-slide="2">
+        <div class="onboarding-art onboarding-art--track" aria-hidden="true"></div>
+        <h2>Track every donation you make</h2>
+        <p>Badges, streaks, and a history you can point to — because giving blood deserves a record.</p>
+      </div>
+    </div>
+    <div class="onboarding-footer">
+      <div class="onboarding-dots">
+        <button class="dot is-active" data-goto="0" aria-label="Slide 1"></button>
+        <button class="dot" data-goto="1" aria-label="Slide 2"></button>
+        <button class="dot" data-goto="2" aria-label="Slide 3"></button>
+      </div>
+      <div class="onboarding-actions">
+        <button class="btn-text" id="onboarding-skip">Skip</button>
+        <button class="btn-primary btn-sm" id="onboarding-next">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ APP SHELL ============ -->
+  <div id="app" class="app hidden">
+
+    <!-- NAV -->
+    <header class="site-nav" id="site-nav">
+      <div class="nav-inner">
+        <a href="/" class="nav-brand">
+          <svg viewBox="0 0 48 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path
+              d="M24 2C24 2 4 24.5 4 37.5C4 48.2696 12.9543 55 24 55C35.0457 55 44 48.2696 44 37.5C44 24.5 24 2 24 2Z"
+              stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+          </svg>
+          <span>Drop For Life</span>
+        </a>
+        <nav class="nav-links" id="nav-links">
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link" href="/dashboard">Dashboard</a>
+          <a class="nav-link is-active" href="/find_donor">Find Donors</a>
+          <a class="nav-link" href="/requests">Requests</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="profile-chip hidden" id="profile-chip" type="button" aria-label="Open profile">
+            <span class="avatar-dot" id="profile-initial">S</span>
+          </button>
+        </div>
+        <button class="nav-burger" id="nav-burger" type="button" aria-label="Open menu">
+          <span></span><span></span><span></span>
         </button>
       </div>
-
-      <button class="nav-burger" id="nav-burger" type="button" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
+    </header>
+    <!-- MOBILE NAV DRAWER -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a class="nav-link" href="/">Home</a>
+      <a class="nav-link" href="/dashboard">Dashboard</a>
+      <a class="nav-link is-active" href="/find_donor">Find Donors</a>
+      <a class="nav-link" href="/requests">Requests</a>
+      <a class="nav-link" href="/team">Team</a>
+      <hr>
     </div>
-  </header>
+    <main id="main-views">
 
-  <!-- MOBILE NAV DRAWER -->
-  <div class="mobile-drawer" id="mobile-drawer">
-    <a class="nav-link" href="/">Home</a>
-    <a class="nav-link" href="/dashboard">Dashboard</a>
-    <a class="nav-link is-active" href="/find_donor">Find Donors</a>
-    <a class="nav-link" href="/requests">Requests</a>
-    <a class="nav-link" href="/team">Team</a>
-    <hr>
-
-  </div>
-
-  <main id="main-views">
-
-    <!-- ============ DONOR SEARCH VIEW ============ -->
-    <section class="view is-active" id="view-donors" data-view="donors">
-      <div class="view-shell">
-        <div class="section-head section-head--row">
-          <div>
-            <h2>Donor directory</h2>
-            <p class="muted">33 classmates who've shared their blood group. Availability updates live.</p>
+      <!-- ============ DONOR SEARCH VIEW ============ -->
+      <section class="view is-active" id="view-donors" data-view="donors">
+        <div class="view-shell">
+          <div class="section-head section-head--row">
+            <div>
+              <h2>Donor directory</h2>
+              <p class="muted">33 classmates who've shared their blood group. Availability updates live.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="filter-bar">
-          <div class="filter-field filter-field--search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-            <input type="search" id="donor-search-input" placeholder="Search by name or ID…">
+          <div class="filter-bar">
+            <div class="filter-field filter-field--search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-4.3-4.3" />
+              </svg>
+              <input type="search" id="donor-search-input" placeholder="Search by name or ID…">
+            </div>
+            <select id="filter-blood-group" class="filter-select">
+              <option value="">Blood group</option>
+              <option>O+</option>
+              <option>O-</option>
+              <option>A+</option>
+              <option>A-</option>
+              <option>B+</option>
+              <option>B-</option>
+              <option>AB+</option>
+              <option>AB-</option>
+            </select>
+            <select id="filter-department" class="filter-select">
+              <option value="">Department</option>
+              <option value="CSE">CSE</option>
+              <option value="EEE">EEE</option>
+              <option value="BBA">BBA</option>
+              <option value="English">English</option>
+              <option value="Law">Law</option>
+              <option value="Architecture">Architecture</option>
+              <option value="Economics">Economics</option>
+              <option value=" Mathematics">Mathematics</option>
+              <option value="Sociology">Sociology</option>
+              <option value="Fashion Design">Fashion Design</option>
+              <option value="Public Health">Public Health</option>
+            </select>
+            <button class="btn-outline btn-sm" id="filter-reset">Reset</button>
           </div>
-          <select id="filter-blood-group" class="filter-select">
-            <option value="">Blood group</option>
-            <option>O+</option><option>O-</option>
-            <option>A+</option><option>A-</option>
-            <option>B+</option><option>B-</option>
-            <option>AB+</option><option>AB-</option>
-          </select>
-          <select id="filter-department" class="filter-select">
-            <option value="">Department</option>
-            <option>CSE</option>
-            <option>BBA</option>
-            <option>Economy</option>
-            <option>EEE</option>
-            <option>English</option>
-            <option>Fashion Designing</option>
-            <option>Architecture</option>
-          </select>
 
-          
-          <button class="btn-outline btn-sm" id="filter-reset">Reset</button>
+          <div class="donor-count" id="donor-count">33 donors</div>
+          <div class="donor-grid" id="donor-grid"></div>
         </div>
+      </section>
+    </main>
 
-        <div class="donor-count" id="donor-count">33 donors</div>
-        <div class="donor-grid" id="donor-grid"></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER -->
+    <!-- FOOTER -->
     <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
 
-        <div class="footer-inner">
-
-
-            <div class="footer-brand">
-
-                <svg
-                    viewBox="0 0 48 56"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                >
-
-                  <path
-    d="M24 2C24 2 4 24.5 4 37.5C4 48.2696 12.9543 55 24 55C35.0457 55 44 48.2696 44 37.5C44 24.5 24 2 24 2Z"
-    stroke="currentColor"
-    stroke-width="4"
-    stroke-linejoin="round"
-/>
-
-                </svg>
-
-
-                <span>
-                    Drop For Life
-                </span>
-
-
-                <p class="muted">
-                    A student-built blood donation network.
-                    University web project.
-                </p>
-
-            </div>
-
-
-            <div class="footer-cols">
-
-
-                <div>
-
-                    <h5>
-                        Platform
-                    </h5>
-
-                    <a
-                        class="link-btn"
-                        href="/find_donor"
-                    >
-                        Find donors
-                    </a>
-
-                    <a
-                        class="link-btn"
-                        href="/requests"
-                    >
-                        Blood requests
-                    </a>
-
-                    <a
-                        class="link-btn"
-                        href="/dashboard"
-                    >
-                        Dashboard
-                    </a>
-
-                </div>
-
-
-                <div>
-
-                    <h5>
-                        Account
-                    </h5>
-
-                    <a
-                        class="link-btn"
-                        href="/login"
-                    >
-                        Sign in
-                    </a>
-
-                    <a
-                        class="link-btn"
-                        href="/register"
-                    >
-                        Register as donor
-                    </a>
-
-                </div>
-
-
-                <div>
-
-                    <h5>
-                        Project
-                    </h5>
-
-                    <a
-                        class="link-btn"
-                        href="/team"
-                    >
-                        Team
-                    </a>
-
-                    <a
-                        class="link-btn"
-                        href="/"
-                    >
-                        About Drop For Life
-                    </a>
-
-                </div>
-
-
-            </div>
+          <svg viewBox="0 0 48 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path
+              d="M24 2C24 2 4 24.5 4 37.5C4 48.2696 12.9543 55 24 55C35.0457 55 44 48.2696 44 37.5C44 24.5 24 2 24 2Z"
+              stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+          </svg>
+          <span>
+            Drop For Life
+          </span>
+          <p class="muted">
+            A student-built blood donation network.
+            University web project.
+          </p>
 
         </div>
+        <div class="footer-cols">
+          <div>
+            <h5>
+              Platform
+            </h5>
+            <a class="link-btn" href="/find_donor">
+              Find donors
+            </a>
+            <a class="link-btn" href="/requests">
+              Blood requests
+            </a>
 
+            <a class="link-btn" href="/dashboard">
+              Dashboard
+            </a>
 
-        <div class="footer-bottom">
+          </div>
+          <div>
 
-            <span>
-                © 2026 Drop For Life.
-                Built for a university web development course.
-            </span>
+            <h5>
+              Account
+            </h5>
 
+            <a class="link-btn" href="/login">
+              Sign in
+            </a>
+
+            <a class="link-btn" href="/register">
+              Register as donor
+            </a>
+
+          </div>
+          <div>
+
+            <h5>
+              Project
+            </h5>
+
+            <a class="link-btn" href="/team">
+              Team
+            </a>
+
+            <a class="link-btn" href="/">
+              About Drop For Life
+            </a>
+
+          </div>
         </div>
+
+      </div>
+      <div class="footer-bottom">
+
+        <span>
+          © 2026 Drop For Life.
+          Built for a university web development course.
+        </span>
+
+      </div>
 
     </footer>
+  </div>
 
-</div>
+  <!-- ============ MODAL ROOT (auth, forms, etc.) ============ -->
+  <div class="modal-scrim" id="modal-scrim"></div>
+  <div class="modal-root" id="modal-root"></div>
 
-<!-- ============ MODAL ROOT (auth, forms, etc.) ============ -->
-<div class="modal-scrim" id="modal-scrim"></div>
-<div class="modal-root" id="modal-root"></div>
+  <!-- ============ TOASTS ============ -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
 
-<!-- ============ TOASTS ============ -->
-<div class="toast-stack" id="toast-stack" aria-live="polite"></div>
-
-<script src="js/api.js"></script>
-<script src="js/home.js"></script>
-<script src="js/donors.js"></script>
-<script src="js/enhance.js"></script>
-<script src="js/motion.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/donors.js"></script>
+  <script src="js/enhance.js"></script>
+  <script src="js/motion.js"></script>
 </body>
+
 </html>

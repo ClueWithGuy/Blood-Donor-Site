@@ -132,7 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             showMessage(
                 error.message ||
-                    "We couldn't sign you in. Check your ID and password and try again.",
+                "We couldn't sign you in. Check your ID and password and try again.",
                 "error"
             );
 

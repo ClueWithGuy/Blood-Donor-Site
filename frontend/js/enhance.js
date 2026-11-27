@@ -2,7 +2,7 @@
    REDBRIDGE — Modern UX layer JS
    Lightweight: no frameworks, no per-frame loops beyond native transitions.
    ========================================================================== */
-(function(){
+(function () {
 
   /* ---------- 1. DARK MODE (Liquid Glass Toggle) ---------- */
   var root = document.documentElement;
@@ -10,15 +10,15 @@
   var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
   if (saved === "dark" || (!saved && prefersDark)) root.setAttribute("data-theme", "dark");
 
-  function makeToggle(){
+  function makeToggle() {
     var btn = document.createElement("button");
     btn.className = "theme-toggle";
     btn.setAttribute("aria-label", "Toggle dark mode");
     btn.innerHTML =
       '<span class="theme-toggle-knob">' +
-        '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4V2M12 22v-2M4.93 4.93 3.51 3.51M20.49 20.49l-1.42-1.42M4 12H2m20 0h-2M4.93 19.07l-1.42 1.42M20.49 3.51l-1.42 1.42M12 17a5 5 0 100-10 5 5 0 000 10z"/></svg>' +
+      '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4V2M12 22v-2M4.93 4.93 3.51 3.51M20.49 20.49l-1.42-1.42M4 12H2m20 0h-2M4.93 19.07l-1.42 1.42M20.49 3.51l-1.42 1.42M12 17a5 5 0 100-10 5 5 0 000 10z"/></svg>' +
       '</span>';
-    btn.addEventListener("click", function(){
+    btn.addEventListener("click", function () {
       var isDark = root.getAttribute("data-theme") === "dark";
       root.setAttribute("data-theme", isDark ? "light" : "dark");
       localStorage.setItem("redbridge-theme", isDark ? "light" : "dark");
@@ -28,7 +28,7 @@
   var navActions = document.querySelector(".nav-actions");
   if (navActions) navActions.insertBefore(makeToggle(), navActions.firstChild);
   var drawer = document.getElementById("mobile-drawer");
-  if (drawer){
+  if (drawer) {
     var hr = document.createElement("hr");
     var wrap = document.createElement("div");
     wrap.style.display = "flex"; wrap.style.alignItems = "center"; wrap.style.justifyContent = "space-between"; wrap.style.padding = "6px 8px";
@@ -39,7 +39,7 @@
   }
 
   /* ---------- 2. INTERACTIVE BUTTON GLOW (cursor-follow) ---------- */
-  document.addEventListener("pointermove", function(e){
+  document.addEventListener("pointermove", function (e) {
     var el = e.target.closest && e.target.closest(".btn-primary, .btn-outline, .btn-ghost");
     if (!el) return;
     var r = el.getBoundingClientRect();
@@ -48,7 +48,7 @@
   }, { passive: true });
 
   /* ---------- 3. CONTINUE BUTTON INTERACTION (onboarding) ---------- */
-  function wireContinue(btn, onDone){
+  function wireContinue(btn, onDone) {
     if (!btn || btn.dataset.continueWired) return;
     btn.dataset.continueWired = "1";
     var label = document.createElement("span");
@@ -63,13 +63,13 @@
     btn.classList.add("btn-continue");
     btn.appendChild(label); btn.appendChild(check); btn.appendChild(spinner);
 
-    btn.addEventListener("click", function(e){
+    btn.addEventListener("click", function (e) {
       if (btn.classList.contains("is-loading")) { e.stopImmediatePropagation(); return; }
       btn.classList.add("is-loading");
-      setTimeout(function(){
+      setTimeout(function () {
         btn.classList.remove("is-loading");
         btn.classList.add("is-success");
-        setTimeout(function(){
+        setTimeout(function () {
           btn.classList.remove("is-success");
           label.textContent = btn === lastSlideBtn ? "Get started" : "Next";
           if (onDone) onDone();
@@ -93,7 +93,7 @@
   var indicator = document.createElement("div");
   indicator.className = "liquid-tabbar-indicator";
   bar.appendChild(indicator);
-  var tabEls = tabDefs.map(function(t){
+  var tabEls = tabDefs.map(function (t) {
     var el = document.createElement("button");
     el.className = "liquid-tab";
     el.dataset.nav = t.name;
@@ -104,28 +104,28 @@
   var menuTab = document.createElement("button");
   menuTab.className = "liquid-tab";
   menuTab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span>';
-  menuTab.addEventListener("click", function(){
+  menuTab.addEventListener("click", function () {
     var d = document.getElementById("mobile-drawer");
     if (d) d.classList.toggle("is-open");
   });
   bar.appendChild(menuTab);
   document.body.appendChild(bar);
 
-  function moveIndicator(el){
+  function moveIndicator(el) {
     if (!el) { indicator.style.width = "0px"; return; }
     indicator.style.width = el.offsetWidth + "px";
     indicator.style.transform = "translateX(" + el.offsetLeft + "px)";
   }
-  function setActiveTab(name){
-    tabEls.forEach(function(el){ el.classList.toggle("is-active", el.dataset.nav === name); });
-    var active = tabEls.find(function(el){ return el.dataset.nav === name; });
+  function setActiveTab(name) {
+    tabEls.forEach(function (el) { el.classList.toggle("is-active", el.dataset.nav === name); });
+    var active = tabEls.find(function (el) { return el.dataset.nav === name; });
     moveIndicator(active);
   }
-  tabEls.forEach(function(el){ el.addEventListener("click", function(){ setActiveTab(el.dataset.nav); }); });
-  window.addEventListener("resize", function(){
-    var current = tabEls.find(function(el){ return el.classList.contains("is-active"); });
+  tabEls.forEach(function (el) { el.addEventListener("click", function () { setActiveTab(el.dataset.nav); }); });
+  window.addEventListener("resize", function () {
+    var current = tabEls.find(function (el) { return el.classList.contains("is-active"); });
     moveIndicator(current || tabEls[0]);
   });
-  setTimeout(function(){ setActiveTab("home"); }, 50);
+  setTimeout(function () { setActiveTab("home"); }, 50);
 
 })();

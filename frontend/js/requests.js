@@ -87,22 +87,22 @@ function renderRequests(requests) {
 
                         <div class="request-item-blood">
                             ${escapeHtml(
-                                bloodRequest.blood_group
-                            )}
+                bloodRequest.blood_group
+            )}
                         </div>
 
                         <div class="request-item-info">
 
                             <strong>
                                 ${escapeHtml(
-                                    bloodRequest.patient_name
-                                )}
+                bloodRequest.patient_name
+            )}
                             </strong>
 
                             <span>
                                 ${escapeHtml(
-                                    bloodRequest.hospital
-                                )}
+                bloodRequest.hospital
+            )}
                             </span>
 
                         </div>
@@ -114,23 +114,23 @@ function renderRequests(requests) {
 
                         <span class="request-item-urgency">
                             ${escapeHtml(
-                                bloodRequest.urgency
-                            )}
+                bloodRequest.urgency
+            )}
                         </span>
 
                         <span class="request-item-contact">
                             Contact:
                             ${escapeHtml(
-                                bloodRequest.contact
-                            )}
+                bloodRequest.contact
+            )}
                         </span>
 
                         <button
                             class="accept-btn"
                             type="button"
                             data-request-id="${escapeHtml(
-                                bloodRequest.id
-                            )}"
+                bloodRequest.id
+            )}"
                         >
                             Accept Request
                         </button>
@@ -253,7 +253,7 @@ function openRequestForm() {
 
             </div>
 
-            <form id="request-form">
+            <form id="request-form" novalidate autocomplete="off">
 
                 <label>
                     Patient name
@@ -289,11 +289,11 @@ function openRequestForm() {
                 </label>
 
                 <label>
-                    Hospital
+                    Hospital Name, Location
 
                     <input
                         type="text"
-                        placeholder="Hospital Name"
+                        placeholder="Hospital Name, Location"
                         id="request-hospital"
                         required
                     >
@@ -306,8 +306,8 @@ function openRequestForm() {
                         type="tel"
                         placeholder="01XXXXXXXXX"
                         id="request-contact"
-                         pattern="01[0-9]{9}"
-                         maxlength="11"
+                        pattern="01[0-9]{9}"
+                        maxlength="11"
                         required
                     >
                 </label>
@@ -320,7 +320,7 @@ function openRequestForm() {
                         required
                     >
                         <option value="">
-                           Select gender
+                        Select gender
                         </option>
 
                         <option value="Female">Female</option>
@@ -329,13 +329,9 @@ function openRequestForm() {
                     </select>
                 </label>
 
-
-
                 <label>
                     Urgency
-
                     <select id="request-urgency">
-
                         <option value="normal">
                             Normal
                         </option>
@@ -424,10 +420,10 @@ async function submitRequest(event) {
                 "#request-hospital"
             ).value.trim(),
 
-	gender:
-        document.querySelector(
-            "#request-gender"
-        ).value,
+        gender:
+            document.querySelector(
+                "#request-gender"
+            ).value,
 
         contact:
             document.querySelector(

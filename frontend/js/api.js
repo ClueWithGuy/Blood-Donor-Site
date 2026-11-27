@@ -105,12 +105,12 @@ const API = {
 
 
     deleteDonation(schoolId, donationId) {
-	return this.request(
-	    `/api/donors/${encodeURIComponent(schoolId)}/donations/${encodeURIComponent(donationId)}`,
-	    {
-		method: "DELETE"
-	    }
-	);
+        return this.request(
+            `/api/donors/${encodeURIComponent(schoolId)}/donations/${encodeURIComponent(donationId)}`,
+            {
+                method: "DELETE"
+            }
+        );
     },
 
 
@@ -166,11 +166,11 @@ const API = {
     },
 
     deleteConversation(schoolId, otherSchoolId) {
-	return this.request(
-	    `/api/messages/conversation/${encodeURIComponent(schoolId)}/${encodeURIComponent(otherSchoolId)}`,
-	    {
-		method: "DELETE"
-	    }
-	);
+        return this.request(
+            `/api/messages/conversation/${encodeURIComponent(schoolId)}/${encodeURIComponent(otherSchoolId)}`,
+            {
+                method: "DELETE"
+            }
+        );
     }
 };

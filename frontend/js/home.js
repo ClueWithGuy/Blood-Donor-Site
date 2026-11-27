@@ -284,7 +284,7 @@ function openRequestModal() {
             </div>
 
 
-            <form id="home-request-form">
+            <form id="home-request-form" novalidate autocomplete="off">
 
 
                 <div class="form-field">
@@ -296,7 +296,7 @@ function openRequestModal() {
                     <input
                         id="request-patient"
                         name="patient_name"
-                        type="text"
+                        type="text" oninput="this.value = this.value.toUpperCase()"
                         required
                     >
 
@@ -370,7 +370,7 @@ function openRequestModal() {
                 <div class="form-field">
 
                     <label for="request-hospital">
-                        Hospital
+                        Hospital, Location
                     </label>
 
                     <input
@@ -392,7 +392,7 @@ function openRequestModal() {
                     <input
                         id="request-contact"
                         name="contact"
-                        type="text"
+                        type="tel" maxlength="11"
                         required
                     >
 
@@ -665,9 +665,9 @@ async function loadHomeData() {
                     : []
                 )
 
-                .map((donor) => donor.blood_group)
+                    .map((donor) => donor.blood_group)
 
-                .filter(Boolean)
+                    .filter(Boolean)
 
             ).size;
 
@@ -869,7 +869,7 @@ function createRequestCard(request) {
 
     const cardClass =
         urgency === "urgent" ||
-        urgency === "emergency"
+            urgency === "emergency"
             ? "request-card is-urgent"
             : "request-card";
 

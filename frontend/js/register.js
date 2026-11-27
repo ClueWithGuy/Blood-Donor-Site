@@ -94,7 +94,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const schoolId = document
             .querySelector("#school-id")
             .value
-            .trim();
+              .trim();
+
+	if (!/^[0-9]{3,20}$/.test(schoolId)) {
+	    showMessage("Student ID must contain numbers only.", "error");
+	    return;
+	}
 
         const name = document
             .querySelector("#name")
@@ -108,11 +113,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const cellphone = document
             .querySelector("#cellphone")
-            .value
-            .trim();
-
-        const whatsapp = document
-            .querySelector("#whatsapp")
             .value
             .trim();
 
@@ -201,7 +201,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 // Newer fields — confirm these key names match the backend's
                 // expected fields before relying on them being saved.
-                whatsapp: whatsapp || null,
                 gender: gender,
                 date_of_birth: dateOfBirth,
                 department: department,
@@ -228,7 +227,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             showMessage(
                 error.message ||
-                    "We couldn't create your account. Please check your details and try again.",
+                "We couldn't create your account. Please check your details and try again.",
                 "error"
             );
 

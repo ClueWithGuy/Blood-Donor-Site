@@ -50,7 +50,7 @@ async function openProfileEditor() {
                 </button>
             </div>
 
-            <form id="profile-form">
+            <form id="profile-form" novalidate autocomplete="off">
 
                 <label>
                     School ID

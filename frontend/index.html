@@ -1,1082 +1,770 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Drop For Life — Blood Donation Network</title>
 
-    <meta
-        name="description"
-        content="Find blood donors, create blood requests, and coordinate donations through Drop For Life."
-    >
+    <meta name="description"
+        content="Find blood donors, create blood requests, and coordinate donations through Drop For Life.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
+        rel="stylesheet">
 
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/enhance.css">
-    <link rel="stylesheet" href="/css/motion.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/enhance.css">
+    <link rel="stylesheet" href="css/motion.css">
 </head>
 
 <body>
 
-<!-- ============ SPLASH SCREEN ============ -->
-<div id="splash-screen" class="splash-screen">
+    <!-- ============ SPLASH SCREEN ============ -->
+    <div id="splash-screen" class="splash-screen">
 
-  <!-- background cells (reuses .cell from the hero) -->
-  <div class="splash-bg" aria-hidden="true">
-    <span class="cell" style="--s:60px;  --x:10%; --y:20%; --dx:30px;  --dy:40px;  --r:90deg;  --t:8s;  --d:0s;  --o:.25"></span>
-    <span class="cell" style="--s:90px;  --x:80%; --y:15%; --dx:-40px; --dy:30px;  --r:-80deg; --t:10s; --d:-3s; --o:.22"></span>
-    <span class="cell" style="--s:44px;  --x:20%; --y:75%; --dx:40px;  --dy:-30px; --r:120deg; --t:9s;  --d:-2s; --o:.28"></span>
-    <span class="cell" style="--s:70px;  --x:75%; --y:70%; --dx:-30px; --dy:-40px; --r:70deg;  --t:11s; --d:-5s; --o:.22"></span>
-    <span class="cell" style="--s:36px;  --x:50%; --y:88%; --dx:20px;  --dy:-30px; --r:-100deg;--t:8s;  --d:-1s; --o:.28"></span>
-  </div>
+        <!-- background cells (reuses .cell from the hero) -->
+        <div class="splash-bg" aria-hidden="true">
+            <span class="cell"
+                style="--s:60px;  --x:10%; --y:20%; --dx:30px;  --dy:40px;  --r:90deg;  --t:8s;  --d:0s;  --o:.25"></span>
+            <span class="cell"
+                style="--s:90px;  --x:80%; --y:15%; --dx:-40px; --dy:30px;  --r:-80deg; --t:10s; --d:-3s; --o:.22"></span>
+            <span class="cell"
+                style="--s:44px;  --x:20%; --y:75%; --dx:40px;  --dy:-30px; --r:120deg; --t:9s;  --d:-2s; --o:.28"></span>
+            <span class="cell"
+                style="--s:70px;  --x:75%; --y:70%; --dx:-30px; --dy:-40px; --r:70deg;  --t:11s; --d:-5s; --o:.22"></span>
+            <span class="cell"
+                style="--s:36px;  --x:50%; --y:88%; --dx:20px;  --dy:-30px; --r:-100deg;--t:8s;  --d:-1s; --o:.28"></span>
+        </div>
 
-  <div class="splash-content">
+        <div class="splash-content">
 
-    <div class="splash-mark-wrap">
-      <svg class="splash-mark" viewBox="0 0 48 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <clipPath id="splashDropClip">
-            <path d="M24 2C24 2 4 24.5 4 37.5C4 48.2696 12.9543 55 24 55C35.0457 55 44 48.2696 44 37.5C44 24.5 24 2 24 2Z"/>
-          </clipPath>
-        </defs>
+            <div class="splash-mark-wrap">
+                <svg class="splash-mark" viewBox="0 0 48 56" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+                    <defs>
+                        <clipPath id="splashDropClip">
+                            <path
+                                d="M24 2C24 2 4 24.5 4 37.5C4 48.2696 12.9543 55 24 55C35.0457 55 44 48.2696 44 37.5C44 24.5 24 2 24 2Z" />
+                        </clipPath>
+                    </defs>
 
-        <!-- blood filling the drop -->
-        <g clip-path="url(#splashDropClip)">
-          <g class="splash-level">
-            <path class="splash-wave" d="M-48 6 Q-36 0 -24 6 T0 6 T24 6 T48 6 T72 6 V70 H-48 Z"/>
-          </g>
-        </g>
+                    <!-- blood filling the drop -->
+                    <g clip-path="url(#splashDropClip)">
+                        <g class="splash-level">
+                            <path class="splash-wave" d="M-48 6 Q-36 0 -24 6 T0 6 T24 6 T48 6 T72 6 V70 H-48 Z" />
+                        </g>
+                    </g>
 
-        <!-- drop outline + cross -->
-        <path d="M24 2C24 2 4 24.5 4 37.5C4 48.2696 12.9543 55 24 55C35.0457 55 44 48.2696 44 37.5C44 24.5 24 2 24 2Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M24 18V37" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-        <path d="M15 28H33" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-      </svg>
+                    <!-- drop outline + cross -->
+                    <path
+                        d="M24 2C24 2 4 24.5 4 37.5C4 48.2696 12.9543 55 24 55C35.0457 55 44 48.2696 44 37.5C44 24.5 24 2 24 2Z"
+                        stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+                    <path d="M24 18V37" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                    <path d="M15 28H33" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                </svg>
+            </div>
+
+            <p class="splash-word">Drop For Life</p>
+
+
+            <div class="splash-bar"><span></span></div>
+        </div>
     </div>
 
-    <p class="splash-word">Drop For Life</p>
+    <div id="app" class="hidden">
 
-
-    <div class="splash-bar"><span></span></div>
-  </div>
-</div>
-
-<!-- =========================================================
-     APPLICATION
-     ========================================================= -->
-
-<div id="app" class="hidden">
-
-    <!-- =====================================================
+        <!-- =====================================================
          NAVIGATION
          ===================================================== -->
 
-    <header class="site-nav">
+        <header class="site-nav">
+            <div class="nav-inner">
+                <a href="/" class="nav-brand">
+                    <svg viewBox="0 0 48 56" fill="none" aria-hidden="true">
+                        <path
+                            d="M24 2C24 2 4 24.5 4 37.5C4 48.2696 12.9543 55 24 55C35.0457 55 44 48.2696 44 37.5C44 24.5 24 2 24 2Z"
+                            stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+                    </svg>
 
-        <div class="nav-inner">
-
-            <a href="/" class="nav-brand">
-
-                <svg
-                    viewBox="0 0 48 56"
-                    fill="none"
-                    aria-hidden="true"
-                >
-                    <path
-                        d="M24 2C24 2 4 24.5 4 37.5C4 48.2696 12.9543 55 24 55C35.0457 55 44 48.2696 44 37.5C44 24.5 24 2 24 2Z"
-                        stroke="currentColor"
-                        stroke-width="4"
-                        stroke-linejoin="round"
-                    />
-                </svg>
-
-                <span>
-                    Drop For Life
-                </span>
-
-            </a>
-
-
-            <nav class="nav-links">
-
-                <a
-                    class="nav-link is-active"
-                    href="/"
-                >
-                    Home
-                </a>
-
-                <a
-                    class="nav-link"
-                    href="/dashboard"
-                >
-                    Dashboard
-                </a>
-
-                <a
-                    class="nav-link"
-                    href="/find_donor"
-                >
-                    Find Donors
-                </a>
-
-                <a
-                    class="nav-link"
-                    href="/requests"
-                >
-                    Requests
-                </a>
-
-
-            </nav>
-
-
-            <div class="nav-actions">
-
-                <a
-                    class="btn-outline btn-sm"
-                    id="nav-signin"
-                    href="/login"
-                >
-                    Sign in
-                </a>
-
-                <a
-                    class="btn-primary btn-sm"
-                    id="nav-register"
-                    href="/register"
-                >
-                    Join as donor
-                </a>
-
-                <button
-                    class="profile-chip hidden"
-                    id="profile-chip"
-                    type="button"
-                    title="Open dashboard"
-                    aria-label="Open dashboard"
-                >
-                    <span
-                        class="avatar-dot"
-                        id="profile-initial"
-                    >
-                        D
-                    </span>
-                </button>
-
-            </div>
-
-
-            <button
-                class="nav-burger"
-                id="nav-burger"
-                type="button"
-                aria-label="Open menu"
-            >
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-
-        </div>
-
-    </header>
-
-
-    <!-- =====================================================
-         MOBILE DRAWER
-         ===================================================== -->
-
-    <div
-        class="mobile-drawer"
-        id="mobile-drawer"
-    >
-
-        <a class="nav-link" href="/">
-            Home
-        </a>
-
-        <a class="nav-link" href="/dashboard">
-            Dashboard
-        </a>
-
-        <a class="nav-link" href="/find_donor">
-            Find Donors
-        </a>
-
-        <a class="nav-link" href="/requests">
-            Requests
-        </a>
-
-        <a class="nav-link" href="/team">
-            Team
-        </a>
-
-        <hr>
-
-        <div id="mobile-auth-links">
-
-            <a
-                class="btn-outline"
-                href="/login"
-            >
-                Sign in
-            </a>
-
-            <a
-                class="btn-primary"
-                href="/register"
-            >
-                Join as donor
-            </a>
-
-        </div>
-
-    </div>
-
-
-    <!-- =====================================================
-         MAIN HOME PAGE
-         ===================================================== -->
-
-    <main>
-
-        <!-- =================================================
-             HERO
-             ================================================= -->
-
-        <section class="hero">
-            <div class="hero-bg" aria-hidden="true">
-    <span class="cell" style="--s:70px;  --x:8%;  --y:15%; --dx:60px;  --dy:40px;  --r:120deg; --t:32s; --d:0s;   --o:.45"></span>
-    <span class="cell" style="--s:44px;  --x:22%; --y:70%; --dx:-40px; --dy:-50px; --r:-90deg; --t:26s; --d:-8s;  --o:.35"></span>
-    <span class="cell" style="--s:96px;  --x:40%; --y:30%; --dx:50px;  --dy:-30px; --r:80deg;  --t:40s; --d:-15s; --o:.30"></span>
-    <span class="cell" style="--s:56px;  --x:55%; --y:78%; --dx:-60px; --dy:-40px; --r:150deg; --t:30s; --d:-5s;  --o:.45"></span>
-    <span class="cell" style="--s:84px;  --x:68%; --y:12%; --dx:-50px; --dy:60px;  --r:-120deg;--t:36s; --d:-12s; --o:.40"></span>
-    <span class="cell" style="--s:40px;  --x:78%; --y:55%; --dx:40px;  --dy:-60px; --r:100deg; --t:24s; --d:-3s;  --o:.50"></span>
-    <span class="cell" style="--s:110px; --x:88%; --y:75%; --dx:-70px; --dy:-30px; --r:-70deg; --t:44s; --d:-20s; --o:.30"></span>
-    <span class="cell" style="--s:50px;  --x:92%; --y:25%; --dx:-30px; --dy:50px;  --r:90deg;  --t:28s; --d:-9s;  --o:.40"></span>
-</div>
-            
-            <div class="hero-scrim"></div>
-
-            <div class="hero-content">
-
-                <p class="">
-                    A campus-run blood donation network
-                </p>
-
-                <h1 class="hero-title">
-
-                    Give blood.
-
-                    <span class="hero-title-accent">
-                        Save a life.
+                    <span>
+                        Drop For Life
                     </span>
 
-                </h1>
+                </a>
 
-                <p class="hero-sub">
+                <nav class="nav-links">
 
-                    Drop For Life connects people who need blood
-                    with registered donors by blood group and
-                    availability.
-
-                </p>
-
-
-                <div class="hero-cta-row">
-
-                    <a
-                        class="btn-primary btn-lg"
-                        href="/find_donor"
-                    >
-                        Find a donor
+                    <a class="nav-link is-active" href="/">
+                        Home
                     </a>
 
-                    <button
-                        class="btn-ghost btn-lg"
-                        id="hero-request-btn"
-                        type="button"
-                    >
-                        Request blood
+                    <a class="nav-link" href="/dashboard">
+                        Dashboard
+                    </a>
+
+                    <a class="nav-link" href="/find_donor">
+                        Find Donors
+                    </a>
+                    <a class="nav-link" href="/requests">
+                        Requests
+                    </a>
+                </nav>
+                <div class="nav-actions">
+                    <a class="btn-outline btn-sm" id="nav-signin" href="/login">
+                        Sign in
+                    </a>
+                    <a class="btn-primary btn-sm" id="nav-register" href="/register">
+                        Join as donor
+                    </a>
+                    <button class="profile-chip hidden" id="profile-chip" type="button" title="Open dashboard"
+                        aria-label="Open dashboard">
+                        <span class="avatar-dot" id="profile-initial">
+                            D
+                        </span>
                     </button>
-
                 </div>
 
-
-                <!-- REAL BACKEND DATA -->
-
-                <div class="hero-stats">
-
-                    <div class="hero-stat">
-
-                        <span
-                            class="hero-stat-num"
-                            id="hero-donor-count"
-                        >
-                            —
-                        </span>
-
-                        <span class="hero-stat-label">
-                            Available donors
-                        </span>
-
-                    </div>
-
-
-                    <div class="hero-stat">
-
-                        <span
-                            class="hero-stat-num"
-                            id="hero-request-count"
-                        >
-                            —
-                        </span>
-
-                        <span class="hero-stat-label">
-                            Open blood requests
-                        </span>
-
-                    </div>
-
-
-                    <div class="hero-stat">
-
-                        <span
-                            class="hero-stat-num"
-                            id="hero-group-count"
-                        >
-                            —
-                        </span>
-
-                        <span class="hero-stat-label">
-                            Blood groups represented
-                        </span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================================
-             QUICK ACTIONS
-             ================================================= -->
-
-        <section class="section-pad">
-
-            <div class="section-head">
-
-                <h2>
-                    What do you need to do?
-                </h2>
-
-                <p>
-                    The main things you can actually do
-                    with the system.
-                </p>
-
-            </div>
-
-
-            <div class="bento">
-
-
-                <!-- REQUEST -->
-
-                <button
-                    class="bento-tile bento-tile--wide bento-tile--emergency"
-                    id="bento-request"
-                    type="button"
-                >
-
-                    <div class="bento-icon">
-
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.8"
-                        >
-                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-                        </svg>
-
-                    </div>
-
-
-                    <div class="bento-copy">
-
-                        <h3>
-                            Request blood
-                        </h3>
-
-                        <p>
-                            Create a blood request with
-                            patient, hospital, contact,
-                            blood group, and urgency.
-                        </p>
-
-                    </div>
-
+                <button class="nav-burger" id="nav-burger" type="button" aria-label="Open menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
                 </button>
+            </div>
+        </header>
+        <!-- =====================================================
+        MOBILE DRAWER
+        ===================================================== -->
+        <div class="mobile-drawer" id="mobile-drawer">
+            <a class="nav-link" href="/">
+                Home
+            </a>
+            <a class="nav-link" href="/dashboard">
+                Dashboard
+            </a>
+            <a class="nav-link" href="/find_donor">
+                Find Donors
+            </a>
 
-
-                <!-- FIND DONOR -->
-
-                <a
-                    class="bento-tile"
-                    href="/find_donor"
-                >
-
-                    <div class="bento-icon">
-
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.8"
-                        >
-                            <circle
-                                cx="11"
-                                cy="11"
-                                r="7"
-                            />
-
-                            <path
-                                d="M21 21l-4.3-4.3"
-                            />
-                        </svg>
-
-                    </div>
-
-
-                    <div class="bento-copy">
-
-                        <h3>
-                            Find donors
-                        </h3>
-
-                        <p>
-                            Search registered donors
-                            and filter by blood group.
-                        </p>
-
-                    </div>
-
+            <a class="nav-link" href="/requests">
+                Requests
+            </a>
+            <a class="nav-link" href="/team">
+                Team
+            </a>
+            <hr>
+            <div id="mobile-auth-links">
+                <a class="btn-outline" href="/login">
+                    Sign in
                 </a>
+                <a class="btn-primary" href="/register">
+                    Join as donor
+                </a>
+            </div>
+        </div>
+        <!-- =====================================================
+        MAIN HOME PAGE
+        ===================================================== -->
+        <main>
+            <!-- =================================================
+            HERO
+            ================================================= -->
 
+            <section class="hero">
+                <div class="hero-bg" aria-hidden="true">
+                    <span class="cell"
+                        style="--s:70px;  --x:8%;  --y:15%; --dx:60px;  --dy:40px;  --r:120deg; --t:32s; --d:0s;   --o:.45"></span>
+                    <span class="cell"
+                        style="--s:44px;  --x:22%; --y:70%; --dx:-40px; --dy:-50px; --r:-90deg; --t:26s; --d:-8s;  --o:.35"></span>
+                    <span class="cell"
+                        style="--s:96px;  --x:40%; --y:30%; --dx:50px;  --dy:-30px; --r:80deg;  --t:40s; --d:-15s; --o:.30"></span>
+                    <span class="cell"
+                        style="--s:56px;  --x:55%; --y:78%; --dx:-60px; --dy:-40px; --r:150deg; --t:30s; --d:-5s;  --o:.45"></span>
+                    <span class="cell"
+                        style="--s:84px;  --x:68%; --y:12%; --dx:-50px; --dy:60px;  --r:-120deg;--t:36s; --d:-12s; --o:.40"></span>
+                    <span class="cell"
+                        style="--s:40px;  --x:78%; --y:55%; --dx:40px;  --dy:-60px; --r:100deg; --t:24s; --d:-3s;  --o:.50"></span>
+                    <span class="cell"
+                        style="--s:110px; --x:88%; --y:75%; --dx:-70px; --dy:-30px; --r:-70deg; --t:44s; --d:-20s; --o:.30"></span>
+                    <span class="cell"
+                        style="--s:50px;  --x:92%; --y:25%; --dx:-30px; --dy:50px;  --r:90deg;  --t:28s; --d:-9s;  --o:.40"></span>
+                </div>
 
-                <!-- BECOME DONOR -->
+                <div class="hero-scrim"></div>
 
-                <a
-                    class="bento-tile"
-                    id="bento-become-donor"
-                    href="/register"
-                >
+                <div class="hero-content">
 
-                    <div class="bento-icon">
+                    <p class="">
+                        A campus-run blood donation network
+                    </p>
 
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.8"
-                        >
-                            <path
-                                d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 5.5 5.5 5.5 0 0121.5 12c-2.5 4.5-9.5 9-9.5 9z"
-                            />
-                        </svg>
+                    <h1 class="hero-title">
+
+                        Give blood.
+
+                        <span class="hero-title-accent">
+                            Save a life.
+                        </span>
+
+                    </h1>
+
+                    <p class="hero-sub">
+
+                        Drop For Life connects people who need blood
+                        with registered donors by blood group and
+                        availability.
+
+                    </p>
+                    <div class="hero-cta-row">
+
+                        <a class="btn-primary btn-lg" href="/find_donor">
+                            Find a donor
+                        </a>
+
+                        <button class="btn-ghost btn-lg" id="hero-request-btn" type="button">
+                            Request blood
+                        </button>
 
                     </div>
 
+                    <!-- REAL BACKEND DATA -->
 
-                    <div class="bento-copy">
+                    <div class="hero-stats">
 
-                        <h3>
-                            Become a donor
-                        </h3>
+                        <div class="hero-stat">
+
+                            <span class="hero-stat-num" id="hero-donor-count">
+                                —
+                            </span>
+
+                            <span class="hero-stat-label">
+                                Available donors
+                            </span>
+
+                        </div>
+
+
+                        <div class="hero-stat">
+
+                            <span class="hero-stat-num" id="hero-request-count">
+                                —
+                            </span>
+
+                            <span class="hero-stat-label">
+                                Open blood requests
+                            </span>
+
+                        </div>
+
+
+                        <div class="hero-stat">
+
+                            <span class="hero-stat-num" id="hero-group-count">
+                                —
+                            </span>
+
+                            <span class="hero-stat-label">
+                                Blood groups represented
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+            QUICK ACTIONS
+            ================================================= -->
+
+            <section class="section-pad">
+
+                <div class="section-head">
+
+                    <h2>
+                        What do you need to do?
+                    </h2>
+
+                    <p>
+                        The main things you can actually do
+                        with the system.
+                    </p>
+
+                </div>
+                <div class="bento">
+                    <!-- REQUEST -->
+                    <button class="bento-tile bento-tile--wide bento-tile--emergency" id="bento-request" type="button">
+
+                        <div class="bento-icon">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                            </svg>
+
+                        </div>
+
+                        <div class="bento-copy">
+
+                            <h3>
+                                Request blood
+                            </h3>
+                            <p>
+                                Create a blood request with
+                                patient, hospital, contact,
+                                blood group, and urgency.
+                            </p>
+
+                        </div>
+
+                    </button>
+                    <!-- FIND DONOR -->
+
+                    <a class="bento-tile" href="/find_donor">
+                        <div class="bento-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <circle cx="11" cy="11" r="7" />
+
+                                <path d="M21 21l-4.3-4.3" />
+                            </svg>
+
+                        </div>
+
+                        <div class="bento-copy">
+
+                            <h3>
+                                Find donors
+                            </h3>
+
+                            <p>
+                                Search registered donors
+                                and filter by blood group.
+                            </p>
+
+                        </div>
+
+                    </a>
+                    <!-- BECOME DONOR -->
+
+                    <a class="bento-tile" id="bento-become-donor" href="/register">
+
+                        <div class="bento-icon">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path
+                                    d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 5.5 5.5 5.5 0 0121.5 12c-2.5 4.5-9.5 9-9.5 9z" />
+                            </svg>
+
+                        </div>
+                        <div class="bento-copy">
+                            <h3>
+                                Become a donor
+                            </h3>
+                            <p>
+                                Register your blood group
+                                and contact information.
+                            </p>
+                        </div>
+
+                    </a>
+                    <!-- REQUEST LIST -->
+
+                    <a class="bento-tile" href="/requests">
+
+                        <div class="bento-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M4 5h16" />
+                                <path d="M4 12h16" />
+                                <path d="M4 19h10" />
+                            </svg>
+
+                        </div>
+                        <div class="bento-copy">
+
+                            <h3>
+                                View requests
+                            </h3>
+
+                            <p>
+                                See blood requests currently
+                                recorded in the system.
+                            </p>
+
+                        </div>
+
+                    </a>
+
+                    <!-- DASHBOARD -->
+
+                    <a class="bento-tile" href="/dashboard">
+
+                        <div class="bento-icon">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <rect x="3" y="3" width="7" height="7" />
+                                <rect x="14" y="3" width="7" height="7" />
+
+                                <rect x="3" y="14" width="7" height="7" />
+
+                                <rect x="14" y="14" width="7" height="7" />
+                            </svg>
+
+                        </div>
+
+                        <div class="bento-copy">
+
+                            <h3>
+                                Open dashboard
+                            </h3>
+
+                            <p>
+                                Track donations, availability,
+                                requests, and messages.
+                            </p>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- =================================================
+            HOW IT WORKS
+            ================================================= -->
+
+            <section class="section-pad section-alt">
+
+                <div class="section-head">
+
+                    <h2>
+                        How it works
+                    </h2>
+
+                    <p>
+                        A simple workflow using the features
+                        implemented in the project.
+                    </p>
+
+                </div>
+
+                <div class="process">
+
+                    <div class="process-step">
+
+                        <span class="process-num">
+                            1
+                        </span>
+
+                        <h4>
+                            Register
+                        </h4>
 
                         <p>
-                            Register your blood group
+                            Create a donor account using
+                            your university ID, blood group,
                             and contact information.
                         </p>
 
                     </div>
 
-                </a>
-
-
-                <!-- REQUEST LIST -->
-
-                <a
-                    class="bento-tile"
-                    href="/requests"
-                >
-
-                    <div class="bento-icon">
-
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.8"
-                        >
-                            <path d="M4 5h16"/>
-                            <path d="M4 12h16"/>
-                            <path d="M4 19h10"/>
-                        </svg>
-
-                    </div>
-
-
-                    <div class="bento-copy">
-
-                        <h3>
-                            View requests
-                        </h3>
-
-                        <p>
-                            See blood requests currently
-                            recorded in the system.
-                        </p>
-
-                    </div>
-
-                </a>
-
-
-                <!-- DASHBOARD -->
-
-                <a
-                    class="bento-tile"
-                    href="/dashboard"
-                >
-
-                    <div class="bento-icon">
-
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.8"
-                        >
-                            <rect
-                                x="3"
-                                y="3"
-                                width="7"
-                                height="7"
-                            />
-
-                            <rect
-                                x="14"
-                                y="3"
-                                width="7"
-                                height="7"
-                            />
-
-                            <rect
-                                x="3"
-                                y="14"
-                                width="7"
-                                height="7"
-                            />
-
-                            <rect
-                                x="14"
-                                y="14"
-                                width="7"
-                                height="7"
-                            />
-                        </svg>
-
-                    </div>
-
-
-                    <div class="bento-copy">
-
-                        <h3>
-                            Open dashboard
-                        </h3>
-
-                        <p>
-                            Track donations, availability,
-                            requests, and messages.
-                        </p>
-
-                    </div>
-
-                </a>
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================================
-             HOW IT WORKS
-             ================================================= -->
-
-        <section class="section-pad section-alt">
-
-            <div class="section-head">
-
-                <h2>
-                    How it works
-                </h2>
-
-                <p>
-                    A simple workflow using the features
-                    implemented in the project.
-                </p>
-
-            </div>
-
-
-            <div class="process">
-
-
-                <div class="process-step">
-
-                    <span class="process-num">
-                        1
-                    </span>
-
-                    <h4>
-                        Register
-                    </h4>
-
-                    <p>
-                        Create a donor account using
-                        your university ID, blood group,
-                        and contact information.
-                    </p>
-
-                </div>
-
-
-                <div class="process-line"></div>
-
-
-                <div class="process-step">
-
-                    <span class="process-num">
-                        2
-                    </span>
-
-                    <h4>
-                        Find or request
-                    </h4>
-
-                    <p>
-                        Search for a compatible donor
-                        or create a blood request.
-                    </p>
-
-                </div>
-
-
-                <div class="process-line"></div>
-
-
-                <div class="process-step">
-
-                    <span class="process-num">
-                        3
-                    </span>
-
-                    <h4>
-                        Contact
-                    </h4>
-
-                    <p>
-                        Use donor contact information
-                        or the built-in messaging system.
-                    </p>
-
-                </div>
-
-
-                <div class="process-line"></div>
-
-
-                <div class="process-step">
-
-                    <span class="process-num">
-                        4
-                    </span>
-
-                    <h4>
-                        Record donation
-                    </h4>
-
-                    <p>
-                        Donors can record donations
-                        from their dashboard.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================================
-             CURRENT REQUESTS
-             ================================================= -->
-
-        <section class="section-pad">
-
-            <div class="section-head section-head--row">
-
-                <div>
-
-                    <h2>
-                        Current blood requests
-                    </h2>
-
-                    <p>
-                        Requests currently available
-                        in the database.
-                    </p>
-
-                </div>
-
-
-                <a
-                    class="btn-outline btn-sm"
-                    href="/requests"
-                >
-                    View all requests
-                </a>
-
-            </div>
-
-
-            <div
-                class="request-list"
-                id="home-request-list"
-            >
-
-                <div class="empty-state">
-                    Loading requests...
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================================
-             ABOUT
-             ================================================= -->
-
-        <section
-            class="section-pad section-alt"
-            id="about"
-        >
-
-            <div class="about-grid">
-
-
-                <div>
-
-                    <h2>
-                        One place for the university
-                        blood donation network
-                    </h2>
-
-                    <p>
-                        Drop For Life brings the important
-                        parts of the donation process into
-                        one system.
-                    </p>
-
-
-                    <ul class="about-list">
-
-                        <li>
-                            Donors can register and manage
-                            their availability.
-                        </li>
-
-                        <li>
-                            Users can search donors
-                            by blood group.
-                        </li>
-
-                        <li>
-                            Blood requests are stored
-                            in the backend database.
-                        </li>
-
-                        <li>
-                            Donors can keep a history
-                            of previous donations.
-                        </li>
-
-                        <li>
-                            Registered users can communicate
-                            through messaging.
-                        </li>
-
-                    </ul>
-
-                </div>
-
-
-                <div class="about-badges">
-
-                    <div class="stat-card">
-
-                        <span id="about-donor-count">
-                            —
+                    <div class="process-line"></div>
+                    <div class="process-step">
+
+                        <span class="process-num">
+                            2
                         </span>
 
+                        <h4>
+                            Find or request
+                        </h4>
+
                         <p>
-                            Available donors
+                            Search for a compatible donor
+                            or create a blood request.
+                        </p>
+
+                    </div>
+                    <div class="process-line"></div>
+
+                    <div class="process-step">
+
+                        <span class="process-num">
+                            3
+                        </span>
+
+                        <h4>
+                            Contact
+                        </h4>
+
+                        <p>
+                            Use donor contact information
+                            or the built-in messaging system.
                         </p>
 
                     </div>
 
+                    <div class="process-line"></div>
 
-                    <div class="stat-card">
+                    <div class="process-step">
 
-                        <span id="about-group-count">
-                            —
+                        <span class="process-num">
+                            4
                         </span>
 
-                        <p>
-                            Blood groups represented
-                        </p>
-
-                    </div>
-
-
-                    <div class="stat-card">
-
-                        <span id="about-request-count">
-                            —
-                        </span>
+                        <h4>
+                            Record donation
+                        </h4>
 
                         <p>
-                            Open blood requests
+                            Donors can record donations
+                            from their dashboard.
                         </p>
 
                     </div>
 
                 </div>
 
+            </section>
+
+
+            <!-- =================================================
+            CURRENT REQUESTS
+            ================================================= -->
+
+            <section class="section-pad">
+
+                <div class="section-head section-head--row">
+                    <div>
+                        <h2>
+                            Current blood requests
+                        </h2>
+
+                        <p>
+                            Requests currently available
+                            in the database.
+                        </p>
+                    </div>
+
+                    <a class="btn-outline btn-sm" href="/requests">
+                        View all requests
+                    </a>
+
+                </div>
+
+                <div class="request-list" id="home-request-list">
+
+                    <div class="empty-state">
+                        Loading requests...
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- =================================================
+            ABOUT
+            ================================================= -->
+
+            <section class="section-pad section-alt" id="about">
+
+                <div class="about-grid">
+                    <div>
+
+                        <h2>
+                            One place for the university
+                            blood donation network
+                        </h2>
+
+                        <p>
+                            Drop For Life brings the important
+                            parts of the donation process into
+                            one system.
+                        </p>
+
+
+                        <ul class="about-list">
+
+                            <li>
+                                Donors can register and manage
+                                their availability.
+                            </li>
+
+                            <li>
+                                Users can search donors
+                                by blood group.
+                            </li>
+
+                            <li>
+                                Blood requests are stored
+                                in the backend database.
+                            </li>
+
+                            <li>
+                                Donors can keep a history
+                                of previous donations.
+                            </li>
+
+                            <li>
+                                Registered users can communicate
+                                through messaging.
+                            </li>
+
+                        </ul>
+
+                    </div>
+                    <div class="about-badges">
+
+                        <div class="stat-card">
+
+                            <span id="about-donor-count">
+                                —
+                            </span>
+
+                            <p>
+                                Available donors
+                            </p>
+
+                        </div>
+                        <div class="stat-card">
+
+                            <span id="about-group-count">
+                                —
+                            </span>
+
+                            <p>
+                                Blood groups represented
+                            </p>
+
+                        </div>
+
+                        <div class="stat-card">
+
+                            <span id="about-request-count">
+                                —
+                            </span>
+
+                            <p>
+                                Open blood requests
+                            </p>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="home-note">
+                    <p>
+                        This is a university project.
+                        Donor information and blood availability
+                        should be verified before real-world
+                        medical decisions.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <svg viewBox="0 0 48 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path
+                            d="M24 2C24 2 4 24.5 4 37.5C4 48.2696 12.9543 55 24 55C35.0457 55 44 48.2696 44 37.5C44 24.5 24 2 24 2Z"
+                            stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+                    </svg>
+                    <span>
+                        Drop For Life
+                    </span>
+                    <p class="muted">
+                        A student-built blood donation network.
+                        University web project.
+                    </p>
+                </div>
+                <div class="footer-cols">
+                    <div>
+                        <h5>
+                            Platform
+                        </h5>
+
+                        <a class="link-btn" href="/find_donor">
+                            Find donors
+                        </a>
+
+                        <a class="link-btn" href="/requests">
+                            Blood requests
+                        </a>
+
+                        <a class="link-btn" href="/dashboard">
+                            Dashboard
+                        </a>
+
+                    </div>
+                    <div>
+                        <h5>
+                            Account
+                        </h5>
+
+                        <a class="link-btn" href="/login">
+                            Sign in
+                        </a>
+
+                        <a class="link-btn" href="/register">
+                            Register as donor
+                        </a>
+
+                    </div>
+                    <div>
+                        <h5>
+                            Project
+                        </h5>
+
+                        <a class="link-btn" href="/team">
+                            Team
+                        </a>
+
+                        <a class="link-btn" href="/">
+                            About Drop For Life
+                        </a>
+
+                    </div>
+                </div>
             </div>
-
-
-            <div class="home-note">
-
-                <p>
-                    This is a university project.
-                    Donor information and blood availability
-                    should be verified before real-world
-                    medical decisions.
-                </p>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- =====================================================
-         FOOTER
-         ===================================================== -->
-
-    <footer class="site-footer">
-
-        <div class="footer-inner">
-
-
-            <div class="footer-brand">
-
-                <svg
-                    viewBox="0 0 48 56"
-                    fill="none"
-                    aria-hidden="true"
-                >
-                    <path
-                        d="M24 2C24 2 4 24.5 4 37.5C4 48.2696 12.9543 55 24 55C35.0457 55 44 48.2696 44 37.5C44 24.5 24 2 24 2Z"
-                        stroke="currentColor"
-                        stroke-width="4"
-                        stroke-linejoin="round"
-                    />
-                </svg>
-
+            <div class="footer-bottom">
                 <span>
-                    Drop For Life
+                    © 2026 Drop For Life.
+                    Built for a university web development course.
                 </span>
 
-                <p>
-                    A student-built blood donation
-                    network for a university project.
-                </p>
-
             </div>
 
+        </footer>
 
-            <div class="footer-cols">
+    </div>
+    <!-- =========================================================
+MODAL
+========================================================= -->
 
+    <div class="modal-scrim" id="modal-scrim"></div>
 
-                <div>
-
-                    <h5>
-                        Platform
-                    </h5>
-
-                    <a
-                        class="link-btn"
-                        href="/find_donor"
-                    >
-                        Find donors
-                    </a>
-
-                    <a
-                        class="link-btn"
-                        href="/requests"
-                    >
-                        Blood requests
-                    </a>
-
-                    <a
-                        class="link-btn"
-                        href="/dashboard"
-                    >
-                        Dashboard
-                    </a>
-
-                </div>
+    <div class="modal-root" id="modal-root"></div>
 
 
-                <div>
+    <!-- =========================================================
+    TOASTS
+    ========================================================= -->
 
-                    <h5>
-                        Account
-                    </h5>
+    <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
 
-                    <a
-                        class="link-btn"
-                        href="/login"
-                    >
-                        Sign in
-                    </a>
-
-                    <a
-                        class="link-btn"
-                        href="/register"
-                    >
-                        Register as donor
-                    </a>
-
-                    <a
-                        class="link-btn"
-                        href="/team"
-                    >
-                        Team
-                    </a>
-
-                </div>
-
-
-                <div>
-
-                    <h5>
-                        Project
-                    </h5>
-
-                    <a
-                        class="link-btn"
-                        href="/"
-                    >
-                        Home
-                    </a>
-
-                    <a
-                        class="link-btn"
-                        href="/requests"
-                    >
-                        View requests
-                    </a>
-
-                    <a
-                        class="link-btn"
-                        href="/team"
-                    >
-                        Meet the team
-                    </a>
-
-                </div>
-
-
-            </div>
-
-        </div>
-
-
-        <div class="footer-bottom">
-
-            <span>
-                © 2026 Drop For Life.
-                Built for a university web development course.
-            </span>
-
-        </div>
-
-    </footer>
-
-</div>
-
-
-<!-- =========================================================
-     MODAL
-     ========================================================= -->
-
-<div
-    class="modal-scrim"
-    id="modal-scrim"
-></div>
-
-<div
-    class="modal-root"
-    id="modal-root"
-></div>
-
-
-<!-- =========================================================
-     TOASTS
-     ========================================================= -->
-
-<div
-    class="toast-stack"
-    id="toast-stack"
-    aria-live="polite"
-></div>
-
-
-<!-- =========================================================
-     JAVASCRIPT
-     ========================================================= -->
-
-<script src="/js/api.js"></script>
-<script src="/js/home.js"></script>
-<script src="/js/enhance.js"></script>
-<script src="/js/motion.js"></script>
-
+    <script src="js/api.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/enhance.js"></script>
+    <script src="js/motion.js"></script>
 </body>
+
 </html>

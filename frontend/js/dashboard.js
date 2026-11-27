@@ -30,15 +30,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const deleteLogsButton = document.querySelector(
-	"#delete-donation-logs-btn"
+        "#delete-donation-logs-btn"
     );
     if (deleteLogsButton) {
-	deleteLogsButton.addEventListener(
-	    "click",
-	    deleteDonationLogs
-	);
+        deleteLogsButton.addEventListener(
+            "click",
+            deleteDonationLogs
+        );
     }
-    
+
     const newRequestButton = document.querySelector(
         "#dash-new-request"
     );
@@ -48,8 +48,8 @@ document.addEventListener("DOMContentLoaded", () => {
             openRequestForm
         );
     }
-    
-    
+
+
     const inboxButton = document.querySelector(
         "#inbox-btn"
     );
@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
             openInbox
         );
     }
-    
+
     const chatClose = document.querySelector(
         "#chat-close"
     );
@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
             closeInbox
         );
     }
-    
+
     const chatScrim = document.querySelector(
         "#chat-scrim"
     );
@@ -196,26 +196,25 @@ function renderDonations(donations) {
         return;
     }
     donations.forEach(donation => {
-	const date = new Date(
-	    donation.donation_date
-	);
-	const item = document.createElement(
+        const date = new Date(
+            donation.donation_date
+        );
+        const item = document.createElement(
             "li"
-	);
+        );
 
-	item.innerHTML = `
+        item.innerHTML = `
         <div>
             <strong>
                 ${escapeHtml(
-                    date.toLocaleDateString()
-                )}
+            date.toLocaleDateString()
+        )}
             </strong>
-            ${
-                donation.notes
-                    ? `<p>${escapeHtml(
-                        donation.notes
-                    )}</p>`
-                    : ""
+            ${donation.notes
+                ? `<p>${escapeHtml(
+                    donation.notes
+                )}</p>`
+                : ""
             }
         </div>
 
@@ -227,7 +226,7 @@ function renderDonations(donations) {
             Delete
         </button>
        `;
-	historyList.appendChild(item);
+        historyList.appendChild(item);
     });
 }
 
@@ -337,19 +336,19 @@ function renderRequests(requests) {
                 <div>
                     <strong>
                         ${escapeHtml(
-                            bloodRequest.patient_name
-                        )}
+                bloodRequest.patient_name
+            )}
                     </strong>
                     <span>
                         ${escapeHtml(
-                            bloodRequest.blood_group
-                        )}
+                bloodRequest.blood_group
+            )}
                     </span>
                 </div>
                 <small>
                     ${escapeHtml(
-                        bloodRequest.hospital
-                    )}
+                bloodRequest.hospital
+            )}
                 </small>
             `;
             requestList.appendChild(item);
@@ -426,7 +425,7 @@ function openRequestForm() {
                     ×
                 </button>
             </div>
-            <form id="request-form">
+            <form id="request-form" novalidate autocomplete="off">
                  <label>
                     Patient name
                     <input
@@ -541,35 +540,35 @@ async function submitRequest(event) {
             "school_id"
         );
     const data = {
-	
+
         requester_school_id:
             schoolId,
         patient_name:
-	
+
             document.querySelector(
                 "#request-patient"
             ).value.trim(),
-	
+
         blood_group:
             document.querySelector(
                 "#request-blood"
             ).value,
-	
+
         hospital:
             document.querySelector(
                 "#request-hospital"
             ).value.trim(),
-	
-	gender:
-	    document.querySelector(
+
+        gender:
+            document.querySelector(
                 "#request-gender"
-	    ).value,
-	
+            ).value,
+
         contact:
             document.querySelector(
                 "#request-contact"
             ).value.trim(),
-	
+
         urgency:
             document.querySelector(
                 "#request-urgency"
@@ -716,6 +715,17 @@ async function loadMessages() {
 }
 
 
+async function getDonorName(schoolId) {
+    try {
+        const donor = await API.getDonor(schoolId);
+        return donor.name || schoolId;
+    } catch (error) {
+        console.error("Failed to get donor:", error);
+        return schoolId;
+    }
+}
+
+
 function renderMessageThreads(
     schoolId
 ) {
@@ -768,7 +778,7 @@ function renderMessageThreads(
         return;
     }
     conversations.forEach(
-        (message, otherSchoolId) => {
+	async (message, otherSchoolId) => {
             const item =
                 document.createElement(
                     "button"
@@ -776,18 +786,15 @@ function renderMessageThreads(
             item.type = "button";
             item.className =
                 "chat-thread";
-            item.innerHTML = `
+	    const otherName = await getDonorName(otherSchoolId);
+	    item.innerHTML = `
                 <strong>
-                    ${escapeHtml(
-                        otherSchoolId
-                    )}
+                     ${escapeHtml(otherName)}
                 </strong>
                 <span>
-                    ${escapeHtml(
-                        message.message
-                    )}
+                     ${escapeHtml(message.message)}
                 </span>
-            `;
+              `;
             item.addEventListener(
                 "click",
                 () => {
@@ -836,14 +843,11 @@ async function openConversation(
                     schoolId
                 )
         );
+    const otherName = await getDonorName(otherSchoolId);
 
     conversation.innerHTML = `
     <div class="chat-conv-head">
-        <strong>
-            ${escapeHtml(
-                otherSchoolId
-            )}
-        </strong>
+        <strong class="chat-person-name">${escapeHtml(otherName)}</strong>
 
         <button
             type="button"
@@ -883,9 +887,9 @@ async function openConversation(
     document
         .querySelector("#delete-conversation-btn")
         .addEventListener(
-	    "click",
+            "click",
             deleteConversation
-	);
+        );
 
     const messageContainer =
         document.querySelector(
@@ -908,60 +912,62 @@ async function openConversation(
                 );
             bubble.className =
                 message.sender_school_id ===
-                schoolId
+                    schoolId
                     ? "chat-message own"
                     : "chat-message";
             bubble.innerHTML = `
                 <div class="chat-message-text">
                     ${escapeHtml(
-                        message.message
-                    )}
+                message.message
+            )}
                 </div>
                 <small>
                     ${escapeHtml(
-                        new Date(
-                            message.created_at
-                        ).toLocaleString()
-                    )}
+                new Date(
+                    message.created_at
+                ).toLocaleString()
+            )}
                 </small>
             `;
             messageContainer.appendChild(
                 bubble
             );
         });
-    messages
-        .filter(
-            message =>
-                message.receiver_school_id ===
-                schoolId &&
-                !message.is_read
-        )
-        .forEach(
-            async message => {
-                try {
-                    await API.markMessageRead(
-                        message.id
-                    );
-                    message.is_read = true;
-                } catch (error) {
-                    console.error(
-                        "Read status error:",
-                        error
-                    );
-                }
-            }
-        );
-    document
-        .querySelector(
-            "#chat-compose"
-        )
+    const unreadMessages = messages.filter(
+        message =>
+            message.receiver_school_id === schoolId &&
+            !message.is_read
+    );
+
+    for (const message of unreadMessages) {
+        try {
+            await API.markMessageRead(message.id);
+            message.is_read = true;
+        } catch (error) {
+            console.error(
+                "Read status error:",
+                error
+            );
+        }
+    }
+
+    const unreadCount = allMessages.filter(
+        message =>
+            message.receiver_school_id === schoolId &&
+            !message.is_read
+    ).length;
+
+    updateInboxDot(unreadCount);
+
+        document
+        .querySelector("#chat-compose")
         .addEventListener(
             "submit",
             sendChatMessage
         );
 }
 
-
+	    
 async function sendChatMessage(event) {
     event.preventDefault();
     const schoolId =

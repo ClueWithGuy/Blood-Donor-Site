@@ -44,8 +44,15 @@ body {
 }
 
 @keyframes shell-in {
-    from { opacity: 0; transform: translateY(14px); }
-    to   { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 
@@ -66,8 +73,15 @@ body {
 }
 
 @keyframes rise-in {
-    from { opacity: 0; transform: translateY(10px); }
-    to   { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 
@@ -94,14 +108,12 @@ body {
     font-size: 18px;
 }
 
-
 .register-header h1 {
     margin: 0 0 8px;
-
+    font-family: "Lobster", sans-serif;
     font-size: 26px;
     color: #fff;
 }
-
 
 .register-header p {
     margin: 0;
@@ -141,8 +153,8 @@ body {
 
     margin-bottom: 7px;
 
-    font-size: 13.5px;
-
+    font-size: 17px;
+    font-family: "Faustina", serif;
     font-weight: 600;
 
     color: #d7d9dd;
@@ -163,8 +175,8 @@ body {
     background: #1c1f26;
     color: #f1f1f1;
 
-    font-size: 14.5px;
-    font-family: inherit;
+    font-size: 17px;
+    font-family: "Tinos", serif;
 
     outline: none;
 
@@ -374,16 +386,39 @@ body {
 }
 
 @keyframes message-in {
-    from { opacity: 0; transform: translateY(-4px); }
-    to   { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    20%      { transform: translateX(-5px); }
-    40%      { transform: translateX(5px); }
-    60%      { transform: translateX(-3px); }
-    80%      { transform: translateX(3px); }
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-5px);
+    }
+
+    40% {
+        transform: translateX(5px);
+    }
+
+    60% {
+        transform: translateX(-3px);
+    }
+
+    80% {
+        transform: translateX(3px);
+    }
 }
 
 
@@ -429,15 +464,18 @@ body {
 .mini-footer-dot {
     margin: 0 8px;
 }
+
 /* Target the date input specifically */
 input[type="date"] {
-  color-scheme: dark; /* Tells Chrome/Edge/Safari to render the native popup in dark mode */
+    color-scheme: dark;
+    /* Tells Chrome/Edge/Safari to render the native popup in dark mode */
 }
 
 /* Customize native calendar picker icon if needed */
 input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: invert(1); /* Ensures the built-in calendar icon matches a dark theme */
-  cursor: pointer;
+    filter: invert(1);
+    /* Ensures the built-in calendar icon matches a dark theme */
+    cursor: pointer;
 }
 
 /* ==========================================================================
@@ -466,23 +504,29 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     position: absolute;
     inset: -40% -10%;
 
-    background: linear-gradient(
-        100deg,
-        transparent 40%,
-        rgba(255, 255, 255, 0.06) 48%,
-        rgba(255, 255, 255, 0.1) 50%,
-        rgba(255, 255, 255, 0.06) 52%,
-        transparent 60%
-    );
+    background: linear-gradient(100deg,
+            transparent 40%,
+            rgba(255, 255, 255, 0.06) 48%,
+            rgba(255, 255, 255, 0.1) 50%,
+            rgba(255, 255, 255, 0.06) 52%,
+            transparent 60%);
 
     animation: scan-sweep 6s ease-in-out infinite;
     pointer-events: none;
 }
 
 @keyframes scan-sweep {
-    0%   { transform: translateX(-30%); }
-    50%  { transform: translateX(30%); }
-    100% { transform: translateX(-30%); }
+    0% {
+        transform: translateX(-30%);
+    }
+
+    50% {
+        transform: translateX(30%);
+    }
+
+    100% {
+        transform: translateX(-30%);
+    }
 }
 
 /* expanding pulse rings behind the radial artwork */
@@ -510,12 +554,26 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     animation: ring-expand 4.5s ease-out infinite;
 }
 
-.art-ring--2 { animation-delay: 1.5s; }
-.art-ring--3 { animation-delay: 3s; }
+.art-ring--2 {
+    animation-delay: 1.5s;
+}
+
+.art-ring--3 {
+    animation-delay: 3s;
+}
 
 @keyframes ring-expand {
-    0%   { width: 60px;  height: 60px;  opacity: 0.65; }
-    100% { width: 460px; height: 460px; opacity: 0; }
+    0% {
+        width: 60px;
+        height: 60px;
+        opacity: 0.65;
+    }
+
+    100% {
+        width: 460px;
+        height: 460px;
+        opacity: 0;
+    }
 }
 
 /* slow continuous rotation of the outlined radial artwork */
@@ -535,8 +593,13 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 @keyframes radial-spin {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .art-center-pulse {
@@ -545,8 +608,17 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 @keyframes center-pulse {
-    0%, 100% { transform: scale(1);    opacity: 1; }
-    50%      { transform: scale(1.12); opacity: 0.85; }
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.12);
+        opacity: 0.85;
+    }
 }
 
 .art-copy {
@@ -672,7 +744,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 /* Respect people who've asked for less motion */
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+
+    *,
+    *::before,
+    *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;

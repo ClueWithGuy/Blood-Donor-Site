@@ -1,0 +1,159 @@
+.requests-page {
+    padding: 120px 24px 80px;
+}
+
+.requests-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.requests-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.requests-header h2 {
+    margin-bottom: 8px;
+    color: var(--ink);
+}
+
+.requests-list {
+    display: grid;
+    gap: 16px;
+}
+
+.request-item {
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--white);
+    color: var(--ink);
+}
+
+.request-item-top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.request-item-blood {
+    min-width: 64px;
+    height: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    background: var(--crimson-soft);
+    color: var(--crimson-dark);
+}
+
+.request-item-info {
+    flex: 1;
+}
+
+.request-item-info strong {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 4px;
+    color: var(--ink);
+}
+
+.request-item-info span {
+    display: block;
+    color: var(--slate);
+}
+
+.request-item-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    justify-content: space-between;
+    /* ← ADDED: pushes Accept button to right */
+}
+
+.request-item-urgency {
+    font-weight: 600;
+    text-transform: capitalize;
+    color: var(--crimson);
+}
+
+.request-item-contact {
+    color: var(--slate);
+}
+
+/* ----- ADDED: Accept button styles ----- */
+
+.accept-btn {
+    margin-left: auto;
+    /* extra safety for right alignment */
+    padding: 8px 22px;
+    background: var(--crimson);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.accept-btn:hover {
+    background: var(--crimson-dark);
+}
+
+.accept-btn:active {
+    transform: scale(0.96);
+}
+
+.accept-btn:disabled {
+    cursor: default;
+}
+
+/* ----- END added styles ----- */
+
+.request-empty {
+    padding: 40px;
+    text-align: center;
+    color: var(--slate);
+}
+
+@media (max-width: 700px) {
+
+    .requests-page {
+        padding: 100px 16px 60px;
+    }
+
+    .requests-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .request-item-top {
+        align-items: flex-start;
+    }
+
+    .request-item-meta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* ----- ADDED: full-width Accept button on mobile ----- */
+
+    .accept-btn {
+        margin-left: 0;
+        align-self: stretch;
+    }
+}

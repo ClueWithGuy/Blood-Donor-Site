@@ -1,580 +1,580 @@
 * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 
-            font-family:
-                "Segoe UI",
-                Arial,
-                sans-serif;
-        }
-
-
-        html,
-        body {
-            width: 100%;
-            min-height: 100%;
-        }
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+}
 
 
-        body {
-
-            min-height: 100vh;
-
-            background:
-                radial-gradient(circle at 50% 0%,
-                    #8d0715 0%,
-                    #4b000b 35%,
-                    #210006 70%,
-                    #0d0003 100%);
-
-            color: white;
-
-            overflow-x: hidden;
-        }
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
 
 
-        /* =========================================
+body {
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(circle at 50% 0%,
+            #8d0715 0%,
+            #4b000b 35%,
+            #210006 70%,
+            #0d0003 100%);
+
+    color: white;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================
    BACKGROUND LIGHT
 ========================================= */
 
-        body::before {
+body::before {
 
-            content: "";
+    content: "";
 
-            position: fixed;
+    position: fixed;
 
-            width: 500px;
-            height: 500px;
+    width: 500px;
+    height: 500px;
 
-            top: -250px;
-            left: 50%;
+    top: -250px;
+    left: 50%;
 
-            transform: translateX(-50%);
+    transform: translateX(-50%);
 
-            background:
-                rgba(255, 30, 50, 0.15);
+    background:
+        rgba(255, 30, 50, 0.15);
 
-            filter: blur(100px);
+    filter: blur(100px);
 
-            border-radius: 50%;
+    border-radius: 50%;
 
-            pointer-events: none;
+    pointer-events: none;
 
-            z-index: 0;
-        }
+    z-index: 0;
+}
 
 
-        /* =========================================
+/* =========================================
    HEADER
 ========================================= */
 
-        .header {
+.header {
 
-            position: relative;
-            z-index: 1;
+    position: relative;
+    z-index: 1;
 
-            text-align: center;
+    text-align: center;
 
-            padding:
-                55px 20px 10px;
-        }
-
-
-        .small-title {
-
-            color: #ffb0b0;
-
-            font-size: 13px;
-
-            font-weight: 600;
-
-            letter-spacing: 4px;
-
-            text-transform: uppercase;
-
-            margin-bottom: 12px;
-        }
+    padding:
+        55px 20px 10px;
+}
 
 
-        .header h1 {
+.small-title {
 
-            font-size:
-                clamp(38px,
-                    6vw,
-                    68px);
+    color: #ffb0b0;
 
-            font-weight: 800;
+    font-size: 13px;
 
-            line-height: 1.1;
+    font-weight: 600;
 
-            margin-bottom: 15px;
-        }
+    letter-spacing: 4px;
 
+    text-transform: uppercase;
 
-        .header h1 span {
-
-            color: #ff394b;
-        }
+    margin-bottom: 12px;
+}
 
 
-        .header p {
+.header h1 {
 
-            max-width: 650px;
+    font-size:
+        clamp(38px,
+            6vw,
+            68px);
 
-            margin: auto;
+    font-weight: 800;
 
-            color: #ffd5d5;
+    line-height: 1.1;
 
-            font-size: 15px;
-
-            line-height: 1.7;
-        }
+    margin-bottom: 15px;
+}
 
 
-        /* =========================================
+.header h1 span {
+
+    color: #ff394b;
+}
+
+
+.header p {
+
+    max-width: 650px;
+
+    margin: auto;
+
+    color: #ffd5d5;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================
    CAROUSEL CONTAINER
 ========================================= */
 
-        .carousel-container {
+.carousel-container {
 
-            position: relative;
-            z-index: 1;
+    position: relative;
+    z-index: 1;
 
-            width: 100%;
+    width: 100%;
 
-            max-width: 1200px;
+    max-width: 1200px;
 
-            margin:
-                25px auto 0;
+    margin:
+        25px auto 0;
 
-            padding:
-                10px 20px 30px;
+    padding:
+        10px 20px 30px;
 
-            overflow: hidden;
-        }
+    overflow: hidden;
+}
 
 
-        /* =========================================
+/* =========================================
    SWIPE AREA
 ========================================= */
 
-        .swipe-area {
+.swipe-area {
 
-            position: relative;
+    position: relative;
 
-            width: 100%;
+    width: 100%;
 
-            min-height: 610px;
+    min-height: 610px;
 
-            display: flex;
+    display: flex;
 
-            justify-content: center;
+    justify-content: center;
 
-            align-items: center;
+    align-items: center;
 
-            overflow: visible;
+    overflow: visible;
 
-            touch-action: pan-y;
+    touch-action: pan-y;
 
-            user-select: none;
+    user-select: none;
 
-            cursor: grab;
-        }
-
-
-        .swipe-area.dragging {
-
-            cursor: grabbing;
-        }
+    cursor: grab;
+}
 
 
-        /* =========================================
+.swipe-area.dragging {
+
+    cursor: grabbing;
+}
+
+
+/* =========================================
    CARD
 ========================================= */
 
-        .card {
+.card {
 
-            position: absolute;
+    position: absolute;
 
-            width: 320px;
+    width: 320px;
 
-            height: 580px;
+    height: 580px;
 
-            left: 50%;
-            top: 50%;
+    left: 50%;
+    top: 50%;
 
-            transform:
-                translate(-50%, -50%) scale(0.88);
+    transform:
+        translate(-50%, -50%) scale(0.88);
 
-            opacity: 0;
+    opacity: 0;
 
-            pointer-events: none;
+    pointer-events: none;
 
-            z-index: 1;
+    z-index: 1;
 
-            /*
+    /*
        IMPORTANT:
        This creates the rounded
        shape of the WHOLE card.
     */
 
-            border-radius: 30px;
+    border-radius: 30px;
 
-            overflow: hidden;
+    overflow: hidden;
 
-            background:
-                linear-gradient(180deg,
-                    #72000f 0%,
-                    #3b0008 100%);
+    background:
+        linear-gradient(180deg,
+            #72000f 0%,
+            #3b0008 100%);
 
-            /*
+    /*
        Border belongs to the
        entire profile card.
     */
 
-            border:
-                3px solid #ff394f;
+    border:
+        3px solid #ff394f;
 
-            box-shadow:
-                0 20px 60px rgba(0, 0, 0, 0.55);
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.55);
 
-            transition:
-                transform 0.45s cubic-bezier(0.22,
-                    1,
-                    0.36,
-                    1),
+    transition:
+        transform 0.45s cubic-bezier(0.22,
+            1,
+            0.36,
+            1),
 
-                opacity 0.4s ease,
+        opacity 0.4s ease,
 
-                box-shadow 0.3s ease;
+        box-shadow 0.3s ease;
 
-            will-change:
-                transform,
-                opacity;
-        }
+    will-change:
+        transform,
+        opacity;
+}
 
 
-        /* =========================================
+/* =========================================
    ACTIVE CARD
 ========================================= */
 
-        .card.active {
+.card.active {
 
-            transform:
-                translate(-50%, -50%) scale(1);
+    transform:
+        translate(-50%, -50%) scale(1);
 
-            opacity: 1;
+    opacity: 1;
 
-            pointer-events: auto;
+    pointer-events: auto;
 
-            z-index: 10;
+    z-index: 10;
 
-            border:
-                3px solid #ff394f;
+    border:
+        3px solid #ff394f;
 
-            box-shadow:
+    box-shadow:
 
-                0 0 0 1px rgba(255, 60, 80, 0.18),
+        0 0 0 1px rgba(255, 60, 80, 0.18),
 
-                0 30px 90px rgba(0, 0, 0, 0.65),
+        0 30px 90px rgba(0, 0, 0, 0.65),
 
-                0 0 45px rgba(255, 30, 50, 0.28);
-        }
+        0 0 45px rgba(255, 30, 50, 0.28);
+}
 
 
-        /* =========================================
+/* =========================================
    PROFILE IMAGE
 ========================================= */
 
-        .profile-image {
+.profile-image {
 
-            width: 100%;
+    width: 100%;
 
-            height: 280px;
+    height: 280px;
 
-            position: relative;
+    position: relative;
 
-            overflow: hidden;
+    overflow: hidden;
 
-            /*
+    /*
        Only follows the TOP curve.
        No border here.
     */
 
-            border-radius:
-                27px 27px 0 0;
-        }
+    border-radius:
+        27px 27px 0 0;
+}
 
 
-        .profile-image img {
+.profile-image img {
 
-            width: 100%;
+    width: 100%;
 
-            height: 100%;
+    height: 100%;
 
-            object-fit: cover;
+    object-fit: cover;
 
-            object-position: center;
+    object-position: center;
 
-            display: block;
+    display: block;
 
-            border: none;
+    border: none;
 
-            transition:
-                transform 0.45s ease;
-        }
-
-
-        .card.active:hover .profile-image img {
-
-            transform:
-                scale(1.05);
-        }
+    transition:
+        transform 0.45s ease;
+}
 
 
-        /* =========================================
+.card.active:hover .profile-image img {
+
+    transform:
+        scale(1.05);
+}
+
+
+/* =========================================
    IMAGE GRADIENT
 ========================================= */
 
-        .profile-image::after {
+.profile-image::after {
 
-            content: "";
+    content: "";
 
-            position: absolute;
+    position: absolute;
 
-            left: 0;
-            right: 0;
+    left: 0;
+    right: 0;
 
-            bottom: 0;
+    bottom: 0;
 
-            height: 120px;
+    height: 120px;
 
-            background:
-                linear-gradient(transparent,
-                    rgba(55, 0, 8, 1));
+    background:
+        linear-gradient(transparent,
+            rgba(55, 0, 8, 1));
 
-            pointer-events: none;
-        }
+    pointer-events: none;
+}
 
 
-        /* =========================================
+/* =========================================
    PREVIOUS CARD
 ========================================= */
 
-        .card.prev-card {
+.card.prev-card {
 
-            transform:
-                translate(calc(-50% - 360px),
-                    -50%) scale(0.86);
+    transform:
+        translate(calc(-50% - 360px),
+            -50%) scale(0.86);
 
-            opacity: 0.35;
+    opacity: 0.35;
 
-            z-index: 5;
+    z-index: 5;
 
-            filter:
-                blur(1px);
-        }
+    filter:
+        blur(1px);
+}
 
 
-        /* =========================================
+/* =========================================
    NEXT CARD
 ========================================= */
 
-        .card.next-card {
+.card.next-card {
 
-            transform:
-                translate(calc(-50% + 360px),
-                    -50%) scale(0.86);
+    transform:
+        translate(calc(-50% + 360px),
+            -50%) scale(0.86);
 
-            opacity: 0.35;
+    opacity: 0.35;
 
-            z-index: 5;
+    z-index: 5;
 
-            filter:
-                blur(1px);
-        }
+    filter:
+        blur(1px);
+}
 
 
-        /* =========================================
+/* =========================================
    HIDDEN CARDS
 ========================================= */
 
-        .card.hidden-left {
+.card.hidden-left {
 
-            transform:
-                translate(calc(-50% - 700px),
-                    -50%) scale(0.75);
+    transform:
+        translate(calc(-50% - 700px),
+            -50%) scale(0.75);
 
-            opacity: 0;
+    opacity: 0;
 
-            z-index: 1;
-        }
+    z-index: 1;
+}
 
 
-        .card.hidden-right {
+.card.hidden-right {
 
-            transform:
-                translate(calc(-50% + 700px),
-                    -50%) scale(0.75);
+    transform:
+        translate(calc(-50% + 700px),
+            -50%) scale(0.75);
 
-            opacity: 0;
+    opacity: 0;
 
-            z-index: 1;
-        }
+    z-index: 1;
+}
 
-        /* =========================
+/* =========================
            BLOOD GROUP BADGE
         ========================= */
 
-        .blood-badge {
-            position: absolute;
+.blood-badge {
+    position: absolute;
 
-            top: 18px;
-            right: 18px;
+    top: 18px;
+    right: 18px;
 
-            width: 44px;
-            height: 44px;
+    width: 44px;
+    height: 44px;
 
-            border-radius: 50%;
+    border-radius: 50%;
 
-            background: #d90429;
+    background: #d90429;
 
-            border: 2px solid rgba(245, 241, 241, 0.5);
+    border: 2px solid rgba(245, 241, 241, 0.5);
 
-            display: flex;
+    display: flex;
 
-            justify-content: center;
-            align-items: center;
+    justify-content: center;
+    align-items: center;
 
-            font-weight: bold;
+    font-weight: bold;
 
-            font-size: 12px;
+    font-size: 12px;
 
-            z-index: 5;
+    z-index: 5;
 
-            box-shadow:
-                0 0 20px rgba(255, 0, 0, 0.5);
-        }
+    box-shadow:
+        0 0 20px rgba(255, 0, 0, 0.5);
+}
 
-        /* =========================================
+/* =========================================
    PROFILE INFORMATION
 ========================================= */
 
-        .profile-info {
+.profile-info {
 
-            position: relative;
+    position: relative;
 
-            z-index: 3;
+    z-index: 3;
 
-            padding:
-                22px 25px 20px;
+    padding:
+        22px 25px 20px;
 
-            margin-top: -5px;
-        }
-
-
-        .profile-info h2 {
-
-            font-size: 26px;
-
-            font-weight: 750;
-
-            line-height: 1.2;
-
-            margin-bottom: 5px;
-        }
+    margin-top: -5px;
+}
 
 
-        .role {
+.profile-info h2 {
 
-            color: #ff4658;
+    font-size: 26px;
 
-            font-size: 14px;
+    font-weight: 750;
 
-            font-weight: 700;
+    line-height: 1.2;
 
-            margin-bottom: 20px;
-        }
+    margin-bottom: 5px;
+}
 
 
-        /* =========================================
+.role {
+
+    color: #ff4658;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
    MEMBER DETAILS
 ========================================= */
 
-        .member-details {
+.member-details {
 
-            display: flex;
+    display: flex;
 
-            flex-direction: column;
+    flex-direction: column;
 
-            gap: 13px;
+    gap: 13px;
 
-            margin-bottom: 20px;
-        }
-
-
-        .detail-row {
-
-            display: flex;
-
-            align-items: flex-start;
-
-            gap: 10px;
-
-            font-size: 13px;
-
-            line-height: 1.4;
-        }
+    margin-bottom: 20px;
+}
 
 
-        .detail-label {
+.detail-row {
 
-            width: 90px;
+    display: flex;
 
-            color: #b98f8f;
+    align-items: flex-start;
 
-            font-weight: 600;
+    gap: 10px;
 
-            flex-shrink: 0;
-        }
+    font-size: 13px;
 
-
-        .detail-value {
-
-            color: #f8dddd;
-
-            font-weight: 500;
-        }
+    line-height: 1.4;
+}
 
 
-        /* =========================================
+.detail-label {
+
+    width: 90px;
+
+    color: #b98f8f;
+
+    font-weight: 600;
+
+    flex-shrink: 0;
+}
+
+
+.detail-value {
+
+    color: #f8dddd;
+
+    font-weight: 500;
+}
+
+
+/* =========================================
    EMAIL
 ========================================= */
 
-        .email-link {
+.email-link {
 
-            color: #ff5365;
+    color: #ff5365;
 
-            text-decoration: none;
+    text-decoration: none;
 
-            font-weight: 500;
+    font-weight: 500;
 
-            word-break: break-word;
+    word-break: break-word;
 
-            overflow-wrap: anywhere;
+    overflow-wrap: anywhere;
 
-            transition:
-                0.3s ease;
-        }
+    transition:
+        0.3s ease;
+}
 
 
-        .email-link:hover {
+.email-link:hover {
 
-            color: white;
+    color: white;
 
-            text-decoration: underline;
-        }
+    text-decoration: underline;
+}
 
 /* =========================================
    IMAGE ZOOM MODAL
@@ -619,666 +619,667 @@
 .image-modal.active img {
     transform: scale(1);
 }
-        /* =========================================
+
+/* =========================================
    SKILLS
 ========================================= */
 
-        .skills {
+.skills {
 
-            display: flex;
+    display: flex;
 
-            flex-wrap: wrap;
+    flex-wrap: wrap;
 
-            gap: 7px;
-        }
-
-
-        .skill {
-
-            padding:
-                6px 11px;
-
-            border-radius: 20px;
-
-            background:
-                rgba(255,
-                    50,
-                    70,
-                    0.09);
-
-            border:
-                1px solid rgba(255,
-                    90,
-                    100,
-                    0.22);
-
-            color: #ffd1d1;
-
-            font-size: 11px;
-
-            line-height: 1.2;
-
-            transition:
-                0.3s ease;
-        }
+    gap: 7px;
+}
 
 
-        .card.active:hover .skill {
+.skill {
 
-            background:
-                rgba(255,
-                    50,
-                    70,
-                    0.16);
-        }
+    padding:
+        6px 11px;
+
+    border-radius: 20px;
+
+    background:
+        rgba(255,
+            50,
+            70,
+            0.09);
+
+    border:
+        1px solid rgba(255,
+            90,
+            100,
+            0.22);
+
+    color: #ffd1d1;
+
+    font-size: 11px;
+
+    line-height: 1.2;
+
+    transition:
+        0.3s ease;
+}
 
 
-        /* =========================================
+.card.active:hover .skill {
+
+    background:
+        rgba(255,
+            50,
+            70,
+            0.16);
+}
+
+
+/* =========================================
    SOCIAL
 ========================================= */
 
-        .social {
+.social {
 
-            display: flex;
+    display: flex;
 
-            gap: 9px;
+    gap: 9px;
 
-            margin-top: 17px;
-        }
-
-
-        .social a {
-
-            width: 33px;
-
-            height: 33px;
-
-            border-radius: 50%;
-
-            display: flex;
-
-            justify-content: center;
-
-            align-items: center;
-
-            text-decoration: none;
-
-            color: white;
-
-            font-size: 11px;
-
-            font-weight: 700;
-
-            background:
-                rgba(255,
-                    255,
-                    255,
-                    0.07);
-
-            border:
-                1px solid rgba(255,
-                    255,
-                    255,
-                    0.08);
-
-            transition:
-                0.3s ease;
-        }
+    margin-top: 17px;
+}
 
 
-        .social a:hover {
+.social a {
 
-            background: #df1730;
+    width: 33px;
 
-            transform:
-                translateY(-3px);
+    height: 33px;
 
-            box-shadow:
-                0 5px 20px rgba(255,
-                    20,
-                    40,
-                    0.3);
-        }
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-decoration: none;
+
+    color: white;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    background:
+        rgba(255,
+            255,
+            255,
+            0.07);
+
+    border:
+        1px solid rgba(255,
+            255,
+            255,
+            0.08);
+
+    transition:
+        0.3s ease;
+}
 
 
-        /* =========================================
+.social a:hover {
+
+    background: #df1730;
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 5px 20px rgba(255,
+            20,
+            40,
+            0.3);
+}
+
+
+/* =========================================
    SWIPE HINT
 ========================================= */
 
-        .swipe-hint {
+.swipe-hint {
 
-            text-align: center;
+    text-align: center;
 
-            margin-top: 0;
+    margin-top: 0;
 
-            color:
-                rgba(255,
-                    190,
-                    190,
-                    0.65);
+    color:
+        rgba(255,
+            190,
+            190,
+            0.65);
 
-            font-size: 12px;
+    font-size: 12px;
 
-            letter-spacing: 1px;
+    letter-spacing: 1px;
 
-            pointer-events: none;
-        }
-
-
-        .swipe-hint span {
-
-            color: #ff4658;
-
-            font-weight: 700;
-
-            font-size: 15px;
-        }
+    pointer-events: none;
+}
 
 
-        /* =========================================
+.swipe-hint span {
+
+    color: #ff4658;
+
+    font-weight: 700;
+
+    font-size: 15px;
+}
+
+
+/* =========================================
    DOTS
 ========================================= */
 
-        .dots {
+.dots {
 
-            display: flex;
+    display: flex;
 
-            justify-content: center;
+    justify-content: center;
 
-            align-items: center;
+    align-items: center;
 
-            gap: 8px;
+    gap: 8px;
 
-            margin-top: 18px;
-        }
-
-
-        .dot {
-
-            width: 9px;
-
-            height: 9px;
-
-            border-radius: 50%;
-
-            background:
-                rgba(255,
-                    255,
-                    255,
-                    0.25);
-
-            transition:
-                all 0.35s ease;
-
-            cursor: pointer;
-        }
+    margin-top: 18px;
+}
 
 
-        .dot.active {
+.dot {
 
-            width: 28px;
+    width: 9px;
 
-            border-radius: 20px;
+    height: 9px;
 
-            background: #ff3045;
+    border-radius: 50%;
 
-            box-shadow:
-                0 0 12px rgba(255,
-                    30,
-                    50,
-                    0.45);
-        }
+    background:
+        rgba(255,
+            255,
+            255,
+            0.25);
+
+    transition:
+        all 0.35s ease;
+
+    cursor: pointer;
+}
 
 
-        /* =========================================
+.dot.active {
+
+    width: 28px;
+
+    border-radius: 20px;
+
+    background: #ff3045;
+
+    box-shadow:
+        0 0 12px rgba(255,
+            30,
+            50,
+            0.45);
+}
+
+
+/* =========================================
    FOOTER
 ========================================= */
 
-        .footer {
+.footer {
 
-            position: relative;
+    position: relative;
 
-            z-index: 1;
+    z-index: 1;
 
-            text-align: center;
+    text-align: center;
 
-            padding:
-                20px 20px 45px;
+    padding:
+        20px 20px 45px;
 
-            color: #c99393;
+    color: #c99393;
 
-            font-size: 13px;
-        }
-
-
-        .footer span {
-
-            color: #ff3b50;
-        }
+    font-size: 13px;
+}
 
 
-        /* =========================================
+.footer span {
+
+    color: #ff3b50;
+}
+
+
+/* =========================================
    TABLET
 ========================================= */
 
-        @media (max-width: 900px) {
+@media (max-width: 900px) {
 
-            .swipe-area {
+    .swipe-area {
 
-                min-height: 600px;
-            }
-
-
-            .card {
-
-                width: 310px;
-            }
+        min-height: 600px;
+    }
 
 
-            .card.prev-card {
+    .card {
 
-                transform:
-                    translate(calc(-50% - 320px),
-                        -50%) scale(0.82);
-
-                opacity: 0;
-            }
+        width: 310px;
+    }
 
 
-            .card.next-card {
+    .card.prev-card {
 
-                transform:
-                    translate(calc(-50% + 320px),
-                        -50%) scale(0.82);
+        transform:
+            translate(calc(-50% - 320px),
+                -50%) scale(0.82);
 
-                opacity: 0;
-            }
-        }
+        opacity: 0;
+    }
 
 
-        /* =========================================
+    .card.next-card {
+
+        transform:
+            translate(calc(-50% + 320px),
+                -50%) scale(0.82);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
    MOBILE
 ========================================= */
 
-        @media (max-width: 600px) {
+@media (max-width: 600px) {
 
-            .header {
+    .header {
 
-                padding:
-                    35px 18px 5px;
-            }
-
-
-            .small-title {
-
-                font-size: 11px;
-
-                letter-spacing: 3px;
-            }
+        padding:
+            35px 18px 5px;
+    }
 
 
-            .header h1 {
+    .small-title {
 
-                font-size:
-                    clamp(32px,
-                        10vw,
-                        40px);
-            }
+        font-size: 11px;
 
-
-            .header p {
-
-                font-size: 13px;
-
-                line-height: 1.6;
-            }
+        letter-spacing: 3px;
+    }
 
 
-            .carousel-container {
+    .header h1 {
 
-                padding:
-                    5px 10px 20px;
-
-                margin-top: 18px;
-            }
-
-
-            .swipe-area {
-
-                min-height: 590px;
-
-                width: 100%;
-            }
+        font-size:
+            clamp(32px,
+                10vw,
+                40px);
+    }
 
 
-            /*
+    .header p {
+
+        font-size: 13px;
+
+        line-height: 1.6;
+    }
+
+
+    .carousel-container {
+
+        padding:
+            5px 10px 20px;
+
+        margin-top: 18px;
+    }
+
+
+    .swipe-area {
+
+        min-height: 590px;
+
+        width: 100%;
+    }
+
+
+    /*
        Mobile card:
        width automatically adapts
        to the phone screen.
     */
 
-            .card {
+    .card {
 
-                width: 90vw;
+        width: 90vw;
 
-                max-width: 340px;
+        max-width: 340px;
 
-                height: 560px;
+        height: 560px;
 
-                border-radius: 27px;
+        border-radius: 27px;
 
-                border-width: 2px;
-            }
-
-
-            .card.active {
-
-                border-width: 2px;
-            }
+        border-width: 2px;
+    }
 
 
-            /*
+    .card.active {
+
+        border-width: 2px;
+    }
+
+
+    /*
        IMPORTANT:
        image follows card curve.
     */
 
-            .profile-image {
+    .profile-image {
 
-                width: 100%;
+        width: 100%;
 
-                height: 255px;
+        height: 255px;
 
-                border-radius:
-                    25px 25px 0 0;
-            }
-
-
-            .profile-image img {
-
-                object-position: center;
-            }
+        border-radius:
+            25px 25px 0 0;
+    }
 
 
-            .profile-info {
+    .profile-image img {
 
-                padding:
-                    18px 20px 18px;
-
-                margin-top: -3px;
-            }
+        object-position: center;
+    }
 
 
-            .profile-info h2 {
+    .profile-info {
 
-                font-size: 23px;
+        padding:
+            18px 20px 18px;
 
-                line-height: 1.2;
-            }
-
-
-            .role {
-
-                font-size: 13px;
-
-                margin-bottom: 17px;
-            }
+        margin-top: -3px;
+    }
 
 
-            .member-details {
+    .profile-info h2 {
 
-                gap: 11px;
+        font-size: 23px;
 
-                margin-bottom: 17px;
-            }
-
-
-            .detail-row {
-
-                font-size: 12px;
-
-                gap: 8px;
-            }
+        line-height: 1.2;
+    }
 
 
-            .detail-label {
+    .role {
 
-                width: 78px;
-            }
+        font-size: 13px;
 
-
-            .email-link {
-
-                max-width:
-                    calc(100% - 86px);
-            }
+        margin-bottom: 17px;
+    }
 
 
-            .skill {
+    .member-details {
 
-                padding:
-                    5px 9px;
+        gap: 11px;
 
-                font-size: 10px;
-            }
-
-
-            .social {
-
-                margin-top: 14px;
-            }
+        margin-bottom: 17px;
+    }
 
 
-            .social a {
+    .detail-row {
 
-                width: 31px;
+        font-size: 12px;
 
-                height: 31px;
-
-                font-size: 10px;
-            }
+        gap: 8px;
+    }
 
 
-            .swipe-hint {
+    .detail-label {
 
-                font-size: 10px;
-
-                margin-top: 3px;
-            }
+        width: 78px;
+    }
 
 
-            .dots {
+    .email-link {
 
-                margin-top: 15px;
-            }
-        }
+        max-width:
+            calc(100% - 86px);
+    }
 
 
-        /* =========================================
+    .skill {
+
+        padding:
+            5px 9px;
+
+        font-size: 10px;
+    }
+
+
+    .social {
+
+        margin-top: 14px;
+    }
+
+
+    .social a {
+
+        width: 31px;
+
+        height: 31px;
+
+        font-size: 10px;
+    }
+
+
+    .swipe-hint {
+
+        font-size: 10px;
+
+        margin-top: 3px;
+    }
+
+
+    .dots {
+
+        margin-top: 15px;
+    }
+}
+
+
+/* =========================================
    SMALL PHONE
 ========================================= */
 
-        @media (max-width: 400px) {
+@media (max-width: 400px) {
 
-            .header {
+    .header {
 
-                padding-top: 28px;
-            }
+        padding-top: 28px;
+    }
 
 
-            .small-title {
+    .small-title {
 
-                font-size: 10px;
+        font-size: 10px;
 
-                letter-spacing: 2.5px;
-            }
+        letter-spacing: 2.5px;
+    }
 
 
-            .header h1 {
+    .header h1 {
 
-                font-size: 32px;
-            }
+        font-size: 32px;
+    }
 
 
-            .header p {
+    .header p {
 
-                font-size: 12px;
-            }
+        font-size: 12px;
+    }
 
 
-            .carousel-container {
+    .carousel-container {
 
-                padding-left: 8px;
+        padding-left: 8px;
 
-                padding-right: 8px;
-            }
+        padding-right: 8px;
+    }
 
 
-            .swipe-area {
+    .swipe-area {
 
-                min-height: 570px;
-            }
+        min-height: 570px;
+    }
 
 
-            .card {
+    .card {
 
-                width: 92vw;
+        width: 92vw;
 
-                max-width: 340px;
+        max-width: 340px;
 
-                height: 540px;
+        height: 540px;
 
-                border-radius: 25px;
-            }
+        border-radius: 25px;
+    }
 
 
-            .profile-image {
+    .profile-image {
 
-                height: 240px;
+        height: 240px;
 
-                border-radius:
-                    23px 23px 0 0;
-            }
+        border-radius:
+            23px 23px 0 0;
+    }
 
 
-            .profile-info {
+    .profile-info {
 
-                padding:
-                    16px 18px 16px;
-            }
+        padding:
+            16px 18px 16px;
+    }
 
 
-            .profile-info h2 {
+    .profile-info h2 {
 
-                font-size: 21px;
-            }
+        font-size: 21px;
+    }
 
 
-            .role {
+    .role {
 
-                font-size: 12px;
+        font-size: 12px;
 
-                margin-bottom: 15px;
-            }
+        margin-bottom: 15px;
+    }
 
 
-            .member-details {
+    .member-details {
 
-                gap: 10px;
-            }
+        gap: 10px;
+    }
 
 
-            .detail-row {
+    .detail-row {
 
-                font-size: 11px;
-            }
+        font-size: 11px;
+    }
 
 
-            .detail-label {
+    .detail-label {
 
-                width: 72px;
-            }
+        width: 72px;
+    }
 
 
-            .email-link {
+    .email-link {
 
-                max-width:
-                    calc(100% - 80px);
-            }
+        max-width:
+            calc(100% - 80px);
+    }
 
 
-            .skill {
+    .skill {
 
-                padding:
-                    5px 8px;
+        padding:
+            5px 8px;
 
-                font-size: 9px;
-            }
+        font-size: 9px;
+    }
 
 
-            .social {
+    .social {
 
-                margin-top: 12px;
-            }
+        margin-top: 12px;
+    }
 
 
-            .social a {
+    .social a {
 
-                width: 29px;
+        width: 29px;
 
-                height: 29px;
-            }
+        height: 29px;
+    }
 
 
-            .footer {
+    .footer {
 
-                padding-bottom: 30px;
+        padding-bottom: 30px;
 
-                font-size: 11px;
-            }
-        }
+        font-size: 11px;
+    }
+}
 
 
-        /* =========================================
+/* =========================================
    EXTRA SMALL PHONE
 ========================================= */
 
-        @media (max-width: 350px) {
+@media (max-width: 350px) {
 
-            .card {
+    .card {
 
-                width: 94vw;
+        width: 94vw;
 
-                height: 525px;
-            }
-
-
-            .profile-image {
-
-                height: 225px;
-            }
+        height: 525px;
+    }
 
 
-            .profile-info {
+    .profile-image {
 
-                padding:
-                    14px 16px;
-            }
-
-
-            .profile-info h2 {
-
-                font-size: 19px;
-            }
+        height: 225px;
+    }
 
 
-            .detail-row {
+    .profile-info {
 
-                font-size: 10px;
-            }
+        padding:
+            14px 16px;
+    }
 
 
-            .detail-label {
+    .profile-info h2 {
 
-                width: 68px;
-            }
-        }
+        font-size: 19px;
+    }
+
+
+    .detail-row {
+
+        font-size: 10px;
+    }
+
+
+    .detail-label {
+
+        width: 68px;
+    }
+}
