@@ -1,76 +1,98 @@
 from flask import Flask, send_from_directory
+from flask_migrate import Migrate
 from .database import db
+from dotenv import load_dotenv
 import os
 
+load_dotenv()
+
+
 def create_app():
-  app = Flask(__name__)
+    app = Flask(__name__)
 
-  app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///database.db"
-  db.init_app(app)
+    # Database configuration
+    app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
+    db.init_app(app)
+    migrate = Migrate(app, db)
 
-  from .models import Donor
-  with app.app_context():
-    db.create_all()
+    from .models import Donor
 
-  from .routes import main
-  app.register_blueprint(main)
+    with app.app_context():
+        db.create_all()
 
-  frontend_folder = os.path.abspath(
-    os.path.join(os.path.dirname(__file__), "..", "frontend")
-  )
-
-  @app.route("/")
-  def home_page():
-    return send_from_directory(frontend_folder, "index.html")
-  
-  @app.route("/register")
-  def register_page():
-    return send_from_directory(frontend_folder, "register.html")
-
-  @app.route("/login")
-  def login_page():
-    return send_from_directory(frontend_folder, "login.html")
-
-  @app.route("/dashboard")
-  def dashborad_page():
-    return send_from_directory(frontend_folder, "dashboard.html")
-
-  @app.route("/requests")
-  def requests_page():
-    return send_from_directory(frontend_folder, "requests.html")
-
-  @app.route("/find_donor")
-  def find_donor_page():
-    return send_from_directory(frontend_folder, "find_donor.html")
-
-  # CSS files
-  @app.route("/css/<path:filename>")
-  def css_files(filename):
-    return send_from_directory(
-      os.path.join(frontend_folder, "css"),
-      filename
+    # Register API Blueprints
+    from .routes import (
+        auth_bp,
+        donors_bp,
+        donations_bp,
+        requests_bp,
+        messages_bp,
+        dashboard_bp,
+        health_bp
     )
 
-  # JavaScript files
-  @app.route("/js/<path:filename>")
-  def js_files(filename):
-    return send_from_directory(
-      os.path.join(frontend_folder, "js"),
-      filename
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(donors_bp)
+    app.register_blueprint(donations_bp)
+    app.register_blueprint(requests_bp)
+    app.register_blueprint(messages_bp)
+    app.register_blueprint(dashboard_bp)
+    app.register_blueprint(health_bp)
+
+    # Frontend
+    frontend_folder = os.path.abspath(
+        os.path.join(os.path.dirname(__file__), "..", "frontend")
     )
 
-  @app.route("/team")
-  def team_page():
-    return send_from_directory(frontend_folder, "team.html")
+    @app.route("/")
+    def home_page():
+        return send_from_directory(frontend_folder, "index.html")
 
-  @app.route("/images/<path:filename>")
-  def image_files(filename):
-    return send_from_directory(
-      os.path.join(frontend_folder, "images"),
-      filename
-    )
-  
-  return app
+    @app.route("/register")
+    def register_page():
+        return send_from_directory(frontend_folder, "register.html")
 
+    @app.route("/login")
+    def login_page():
+        return send_from_directory(frontend_folder, "login.html")
 
-    
+    @app.route("/dashboard")
+    def dashborad_page():
+        return send_from_directory(frontend_folder, "dashboard.html")
+
+    @app.route("/requests")
+    def requests_page():
+        return send_from_directory(frontend_folder, "requests.html")
+
+    @app.route("/find_donor")
+    def find_donor_page():
+        return send_from_directory(frontend_folder, "find_donor.html")
+
+    # CSS files
+    @app.route("/css/<path:filename>")
+    def css_files(filename):
+        return send_from_directory(
+            os.path.join(frontend_folder, "css"),
+            filename
+        )
+
+    # JavaScript files
+    @app.route("/js/<path:filename>")
+    def js_files(filename):
+        return send_from_directory(
+            os.path.join(frontend_folder, "js"),
+            filename
+        )
+
+    @app.route("/team")
+    def team_page():
+        return send_from_directory(frontend_folder, "team.html")
+
+    @app.route("/images/<path:filename>")
+    def image_files(filename):
+        return send_from_directory(
+            os.path.join(frontend_folder, "images"),
+            filename
+        )
+
+    return app
