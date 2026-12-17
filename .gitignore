@@ -2,6 +2,5 @@ myvenv/
 __pycache__/
 *.pyc
 *.py~
-instance/*.db
 *~
 .env
