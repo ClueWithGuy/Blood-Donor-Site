@@ -1,4 +1,5 @@
 from flask import Flask, send_from_directory
+from sqlalchemy.exc import SQLAlchemyError
 from flask_migrate import Migrate
 from .database import db
 from dotenv import load_dotenv
@@ -11,8 +12,22 @@ def create_app():
     app = Flask(__name__)
 
     # Database configuration
-    app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
+
+    database_url = os.getenv("DATABASE_URL")
+    if not database_url:
+        raise RuntimeError("DATABASE_URL is not configured")
+    
+    app.config["SQLALCHEMY_DATABASE_URI"] = database_url
     db.init_app(app)
+    try:
+        with app.app_context():
+            with db.engine.connect():
+                pass
+    except SQLAlchemyError:
+        raise RuntimeError(
+            "Unable to connect to the configured database"
+                           ) from None
+    
     migrate = Migrate(app, db)
 
     from .models import Donor
