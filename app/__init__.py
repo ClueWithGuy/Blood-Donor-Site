@@ -17,9 +17,6 @@ def create_app():
 
     from .models import Donor
 
-    with app.app_context():
-        db.create_all()
-
     # Register API Blueprints
     from .routes import (
         auth_bp,
