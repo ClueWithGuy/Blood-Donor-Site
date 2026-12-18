@@ -8,17 +8,25 @@ import os
 load_dotenv()
 
 
-def create_app():
+def create_app(test_config=None):
     app = Flask(__name__)
 
     # Database configuration
+    if test_config is not None:
+        app.config.update(test_config)
+        
+    database_url = (
+        test_config.get("SQLALCHEMY_DATABASE_URI")
+        if test_config
+        else None
+    ) or os.getenv("DATABASE_URL")
 
-    database_url = os.getenv("DATABASE_URL")
     if not database_url:
         raise RuntimeError("DATABASE_URL is not configured")
-    
-    app.config["SQLALCHEMY_DATABASE_URI"] = database_url
+
+    app.config["SQLALCHEMY_DATABASE_URI"] = database_url    
     db.init_app(app)
+    
     try:
         with app.app_context():
             with db.engine.connect():
