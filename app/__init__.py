@@ -11,6 +11,16 @@ load_dotenv()
 def create_app(test_config=None):
     app = Flask(__name__)
 
+    #Secret Key initialization
+    app.config["SECRET_KEY"] = (
+        test_config.get("SECRET_KEY")
+        if test_config and "SECRET_KEY" in test_config
+        else os.getenv("SECRET_KEY")
+    )
+
+    if not app.config["SECRET_KEY"]:
+        raise RuntimeError("SECRET_KEY is not configured")
+
     # Database configuration
     if test_config is not None:
         app.config.update(test_config)

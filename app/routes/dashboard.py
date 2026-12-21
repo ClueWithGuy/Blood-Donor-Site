@@ -1,11 +1,21 @@
-from flask import Blueprint, jsonify
-
+from flask import Blueprint, jsonify, session
 from ..models import Donor, Donation, BloodRequest, Message
 
 dashboard_bp = Blueprint("dashboard", __name__)
 
 @dashboard_bp.route("/api/dashboard/<school_id>", methods=["GET"])
 def get_dashboard(school_id):
+
+    if session.get("school_id") is None:
+        return jsonify({
+            "error" : "Empty session"
+        }), 401
+
+    if session["school_id"] != school_id:
+        return jsonify({
+            "error" : "Invalid session"
+        }), 403
+
     donor = Donor.query.filter_by(
         school_id=school_id
     ).first()

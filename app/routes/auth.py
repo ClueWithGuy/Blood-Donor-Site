@@ -1,4 +1,4 @@
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, jsonify, request, session
 from werkzeug.security import generate_password_hash, check_password_hash
 from datetime import date
 
@@ -107,10 +107,21 @@ def login():
         return jsonify({
             "error" : "Invalid school ID or password"
         }), 401
+    session["school_id"] = donor.school_id
 
     return jsonify({
         "message" : "Login Successful",
         "school_id" : donor.school_id,
         "name" : donor.name,
         "email" : donor.email
-    })
+    }), 200
+
+
+@auth_bp.route("/api/logout", methods=["POST"])
+def logout():
+
+    session.clear()
+
+    return jsonify({
+        "message" : "Logout Successful"
+    }), 200

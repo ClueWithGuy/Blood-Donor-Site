@@ -6,7 +6,8 @@ from app.database import db
 def app():
     app = create_app({
         "TESTING" : True,
-        "SQLALCHEMY_DATABASE_URI" : "sqlite://"
+        "SQLALCHEMY_DATABASE_URI" : "sqlite://",
+        "SECRET_KEY" : "test-secret-key"
     })
 
     with app.app_context():
