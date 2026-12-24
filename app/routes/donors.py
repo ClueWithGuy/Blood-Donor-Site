@@ -138,6 +138,6 @@ def dev_delete_donor(school_id):
     db.session.commit()
 
     return jsonify({
-        "message": "Test donor deleted successfully"
+        "message": "Donor deleted successfully"
     }), 200
 
