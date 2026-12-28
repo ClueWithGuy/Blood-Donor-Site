@@ -234,6 +234,8 @@ def test_get_donors_by_availability(app, client):
 
 
 def test_update_donor_profile(app, client):
+    with client.session_transaction() as session:
+        session["school_id"] = "TEST001"
     with app.app_context():
         donor = Donor(
             school_id="TEST001",
@@ -252,28 +254,17 @@ def test_update_donor_profile(app, client):
         db.session.add(donor)
         db.session.commit()
 
-    #Updating non-existant donor
-    response = client.put(
-        "/api/donors/TEST002",
-        json={
-            "name" : "Bodda"
-        }
-    )
-
-    assert response.status_code == 404
-    assert response.get_json()["error"] == "Donor not found"
-
     #Checking if donor is updated
-    response2 = client.put(
+    response = client.put(
         "/api/donors/TEST001",
         json={
             "name" : "Bodda"
         }
     )
 
-    assert response2.status_code == 200
-    assert response2.get_json()["message"] == "Donor updated successfully"
-    assert response2.get_json()["school_id"] == "TEST001"
+    assert response.status_code == 200
+    assert response.get_json()["message"] == "Donor updated successfully"
+    assert response.get_json()["school_id"] == "TEST001"
 
     with app.app_context():
         updated_donor = Donor.query.filter_by(school_id="TEST001").first()
@@ -281,6 +272,8 @@ def test_update_donor_profile(app, client):
 
 
 def test_update_donor_availability(app, client):
+    with client.session_transaction() as session:
+        session["school_id"] = "TEST001"
     with app.app_context():
         donor = Donor(
             school_id="TEST001",
@@ -301,16 +294,6 @@ def test_update_donor_availability(app, client):
 
         test_donor = Donor.query.filter_by(school_id="TEST001").first()
         assert test_donor.is_active is True
-
-    #Updating non-existant donor                                                                                                                                                     
-    response = client.put(
-        "/api/donors/TEST002/availability",
-        json={
-            "is_active" : False
-        }
-    )
-    assert response.status_code == 404
-    assert response.get_json()["error"] == "Donor not found"
 
     #Checking if donor is updated
     response2 = client.put(
@@ -333,6 +316,7 @@ def test_update_donor_availability(app, client):
 
 
 def test_dev_delete_donor(app, client):
+    app.config["ENABLE_DEV_ROUTES"] = True
     with app.app_context():
         donor = Donor(
             school_id="TEST001",

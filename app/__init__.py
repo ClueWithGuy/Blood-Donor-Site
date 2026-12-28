@@ -18,6 +18,10 @@ def create_app(test_config=None):
         else os.getenv("SECRET_KEY")
     )
 
+    app.config["ENABLE_DEV_ROUTES"] = (
+        os.getenv("ENABLE_DEV_ROUTES", "False").lower() == "true"
+    )
+
     if not app.config["SECRET_KEY"]:
         raise RuntimeError("SECRET_KEY is not configured")
 
