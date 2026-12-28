@@ -1,7 +1,8 @@
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, request, jsonify, current_app, abort
 
-from ..database import db
 from ..models import Donor
+from ..database import db
+from ..auth.utils import login_required, is_owner
 
 donors_bp = Blueprint("donors", __name__)
 
@@ -65,8 +66,18 @@ def get_donor(school_id):
 
 
 @donors_bp.route("/api/donors/<school_id>", methods=["PUT"])
+@login_required
 def update_donor(school_id):
-    data = request.get_json()
+    if not is_owner(school_id):
+        return jsonify({
+            "error" : "You are not authorized to modify this donor"
+        }), 403
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({
+            "error" : "Request body must be a valid JSON object"
+        }), 400
 
     donor = Donor.query.filter_by(
         school_id = school_id
@@ -96,8 +107,18 @@ def update_donor(school_id):
 
 
 @donors_bp.route("/api/donors/<school_id>/availability", methods=["PUT"])
+@login_required
 def update_availability(school_id):
-    data = request.get_json()
+    if not is_owner(school_id):
+        return jsonify({
+            "error" : "You are not authorized to modify this donor"
+        }), 403
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({
+            "error" : "Request body must be a valid JSON object"
+        }), 400
 
     donor = Donor.query.filter_by(
         school_id=school_id
@@ -121,12 +142,15 @@ def update_availability(school_id):
         "message" : "Donor availability updated successfully",
         "school_id": donor.school_id,
         "is_active": donor.is_active
-    })
+    }), 200
 
 
 
 @donors_bp.route("/api/dev/delete-donor/<school_id>", methods=["DELETE"])
 def dev_delete_donor(school_id):
+
+    if not current_app.config["ENABLE_DEV_ROUTES"]:
+        abort(404)
     donor = Donor.query.filter_by(school_id=school_id).first()
 
     if not donor:
