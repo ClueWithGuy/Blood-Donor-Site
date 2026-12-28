@@ -316,6 +316,7 @@ def test_update_donor_availability(app, client):
 
 
 def test_dev_delete_donor(app, client):
+    app.config["ENABLE_DEV_ROUTES"] = True
     with app.app_context():
         donor = Donor(
             school_id="TEST001",
