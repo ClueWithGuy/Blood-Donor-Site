@@ -1,27 +1,15 @@
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, jsonify, request, g
 
 from ..database import db
 from ..models import Donor, Message
+from ..auth.utils import login_required
 
 messages_bp = Blueprint("messages", __name__)
 
 @messages_bp.route("/api/messages", methods=["GET"])
+@login_required
 def get_messages():
-    school_id = request.args.get("school_id")
-
-    if not school_id:
-        return jsonify({
-            "error": "school_id is required"
-        }), 400
-
-    donor = Donor.query.filter_by(
-        school_id=school_id
-    ).first()
-
-    if not donor:
-        return jsonify({
-            "error": "Donor not found"
-        }), 404
+    school_id = g.current_user.school_id
 
     messages = Message.query.filter(
         (Message.sender_school_id == school_id) |
@@ -54,11 +42,12 @@ def get_messages():
 
 
 @messages_bp.route("/api/messages", methods=["POST"])
+@login_required
 def create_message():
     data = request.get_json() or {}
+    sender = g.current_user
 
     required_fields = [
-        "sender_school_id",
         "receiver_school_id",
         "message"
     ]
@@ -69,26 +58,22 @@ def create_message():
                 "error": f"{field} is required"
             }), 400
 
-    if data["sender_school_id"] == data["receiver_school_id"]:
+    if sender.school_id == data["receiver_school_id"]:
         return jsonify({
             "error": "You cannot message yourself"
         }), 400
-
-    sender = Donor.query.filter_by(
-        school_id=data["sender_school_id"]
-    ).first()
 
     receiver = Donor.query.filter_by(
         school_id=data["receiver_school_id"]
     ).first()
 
-    if not sender or not receiver:
+    if not receiver:
         return jsonify({
-            "error": "Sender or receiver not found"
+            "error": "Receiver not found"
         }), 404
 
     new_message = Message(
-        sender_school_id=data["sender_school_id"],
+        sender_school_id=sender.school_id,
         receiver_school_id=data["receiver_school_id"],
         message=data["message"]
     )
@@ -110,7 +95,9 @@ def create_message():
 
 
 @messages_bp.route("/api/messages/<int:message_id>/read", methods=["PUT"])
+@login_required
 def mark_message_read(message_id):
+    logged_user = g.current_user.school_id
     message = Message.query.get(message_id)
 
     if not message:
@@ -118,8 +105,12 @@ def mark_message_read(message_id):
             "error": "Message not found"
         }), 404
 
-    message.is_read = True
+    if message.receiver_school_id != logged_user:
+        return({
+            "error" : "Unauthorized access denied"
+        }), 403
 
+    message.is_read = True
     db.session.commit()
 
     return jsonify({
@@ -130,16 +121,19 @@ def mark_message_read(message_id):
 
 
 @messages_bp.route("/api/messages/conversation/<school_id>/<other_school_id>", methods=["DELETE"])
+@login_required
 def delete_conversation(school_id, other_school_id):
-    donor = Donor.query.filter_by(
-        school_id=school_id
-    ).first()
-
+    logged_user = g.current_user.school_id
+    if school_id != logged_user:
+        return jsonify({
+            "error" : "Unauthorized action denied"
+        }), 403
+        
     other_donor = Donor.query.filter_by(
         school_id=other_school_id
     ).first()
 
-    if not donor or not other_donor:
+    if not other_donor:
         return jsonify({
             "error": "Donor not found"
         }), 404
