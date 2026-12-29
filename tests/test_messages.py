@@ -41,8 +41,11 @@ def message_donors(app):
 
 
 def test_get_messages(app, client, message_donors):
+    sender, receiver = message_donors
+    with client.session_transaction() as session:
+        session["school_id"] = sender
     with app.app_context():
-        sender, receiver = message_donors
+        
         message = Message(
             id= 1,
             sender_school_id= sender,
@@ -73,33 +76,14 @@ def test_get_messages(app, client, message_donors):
     assert response.status_code == 200
     assert messages["messages"][0]["message"] == "Yo my nigga"
     assert messages["messages"][1]["message"] == "Yo my man"
-    assert messages["unread_count"] == 2
-    
-
-    
-def test_get_messages_rejects_missing_school_id(client):
-    response = client.get(
-        "/api/messages"
-    )
-    messages= response.get_json()
-
-    assert response.status_code == 400
-    assert messages["error"] == "school_id is required"
-
-
-def test_get_messages_returns_404_for_unknown_donor(client):
-    response = client.get(
-        "/api/messages",
-        query_string={"school_id" : "UNKNOWN"}
-    )
-    messages= response.get_json()
-
-    assert response.status_code == 404
-    assert messages["error"] == "Donor not found"
+    assert messages["unread_count"] == 0
 
 
 def test_create_message(app, client, message_donors):
     sender, receiver = message_donors
+    with client.session_transaction() as session:
+        session["school_id"] = sender
+    
     new_message = {
         "sender_school_id" : sender,
         "receiver_school_id" : receiver,
@@ -120,7 +104,10 @@ def test_create_message(app, client, message_donors):
     assert messages["data"]["is_read"] == False
 
 
-def test_create_message_rejects_missing_required_field(client):
+def test_create_message_rejects_missing_required_field(client, message_donors):
+    sender, receiver = message_donors
+    with client.session_transaction() as session:
+        session["school_id"] = sender
     response = client.post(
         "/api/messages",
         json = {}
@@ -129,11 +116,13 @@ def test_create_message_rejects_missing_required_field(client):
     messages = response.get_json()
 
     assert response.status_code == 400
-    assert messages["error"] == "sender_school_id is required"
+    assert messages["error"] == "receiver_school_id is required"
 
 
 def test_create_message_rejects_self_messaging(client, message_donors):
     sender, receiver = message_donors
+    with client.session_transaction() as session:
+        session["school_id"] = sender
     new_message = {
         "sender_school_id" : sender,
         "receiver_school_id" : sender,
@@ -150,6 +139,9 @@ def test_create_message_rejects_self_messaging(client, message_donors):
     assert messages["error"] ==	"You cannot message yourself"
 
 def test_create_message_rejects_unknown_donor(client, message_donors):
+    sender, receiver = message_donors
+    with client.session_transaction() as session:
+        session["school_id"] = sender
     new_message = {
         "sender_school_id" : "sender",
         "receiver_school_id" : "receiver",
@@ -163,12 +155,15 @@ def test_create_message_rejects_unknown_donor(client, message_donors):
     messages = response.get_json()
 
     assert response.status_code == 404
-    assert messages["error"] == "Sender or receiver not found"
+    assert messages["error"] == "Receiver not found"
 
 
 def test_mark_message_read(app, client, message_donors):
+    sender, receiver = message_donors
+    with client.session_transaction() as session:
+        session["school_id"] = receiver
+        
     with app.app_context():
-        sender, receiver = message_donors
         message = Message(
             id= 1,
             sender_school_id= sender,
@@ -198,7 +193,10 @@ def test_mark_message_read(app, client, message_donors):
     assert message["is_read"] == True
 
 
-def test_mark_message_read_returns_404_when_missing(client):
+def test_mark_message_read_returns_404_when_missing(client, message_donors):
+    sender, receiver = message_donors
+    with client.session_transaction() as session:
+        session["school_id"] = sender
     response = client.put("/api/messages/1/read")
     message = response.get_json()
 
@@ -208,6 +206,8 @@ def test_mark_message_read_returns_404_when_missing(client):
 
 def test_delete_conversation(app, client, message_donors):
     sender, receiver = message_donors
+    with client.session_transaction() as session:
+        session["school_id"] = sender
     with app.app_context():
         sender, receiver = message_donors
         message = Message(
@@ -239,7 +239,9 @@ def test_delete_conversation(app, client, message_donors):
 
 
 def test_delete_conversation_returns_404_when_missing(client, message_donors):
-
+    sender, receiver = message_donors
+    with client.session_transaction() as session:
+        session["school_id"] = sender
     response = client.delete("/api/messages/conversation/TEST001/TEST002")
     message = response.get_json()
 
